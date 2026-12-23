@@ -1,0 +1,2169 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# The base package of headwater/standard, as a file.
+#
+# It was derived rather than chosen: the first-run walkthrough
+# (docs/evaluations/default-taxonomy-first-run.md) reads the immutable core and
+# writes out the smallest taxonomy that satisfies it, then measures what five
+# adopters add and delete over it. That walkthrough held the only committed copy
+# of this content, as a fenced block inside its prose, and every tool that
+# wanted the base parsed Markdown to reach it. This file ends that.
+#
+# The block in the walkthrough stays where it is, because it is the record of a
+# derivation and not a source. This file is the source.
+#
+# One key differs from the block. It opened `package: headwater/standard`, which
+# is the manifest key of distribution and federation (docs/spec/distribution-and-federation.md) standing in front of eleven taxonomy
+# declarations. `package` is a reserved reference root, so a taxonomy source may
+# not declare it. The manifest is `package.yml` beside this file, and a taxonomy
+# source names itself with `taxonomy:`.
+#
+# So this name appears twice, here and as `package:` in `package.yml` beside it,
+# under two different keys for the one thing. The manifest is the file that
+# decides. Every consumer-facing reader takes the name from there: the lookup
+# under `.headwater/packages/`, the release record, the directory `taxonomy vendor` writes
+# into, and the corpus descriptor a served host publishes. The copy here reached
+# the lock and the published artifact and decided nothing, so until #267 the two
+# could name different things through a resolve, through a publish and into the
+# lock, with every gate green. Now `resolve::package::agrees` refuses a package
+# whose two names differ, before it compares the two versions, and the refusal
+# names both files, both keys and both names.
+
+taxonomy: headwater/standard
+# 4.4.0 adds `cue` as an instance attribute of `traces_to`, source-owned.
+# [Q20](../../docs/decisions/0020-where-scent-lives.md) puts the routing cue on
+# the referring end of a relation instance, and until now no relation this
+# package declares carried anywhere to write one, so a corpus that adopts this
+# package alone could not author a cue at all — [HW-OBL-0023](../../docs/obligations/0023-no-corpus-has-authored-enough-cues-to-grade.md)
+# is that gap, unmeasured because nothing could close it. Nothing removed and
+# nothing already declared changes meaning: a consumer that writes no `cue:`
+# under an existing `traces_to` entry meets nothing new, so this is a minor by
+# the same reasoning 3.3.0 gives for `verified_revision` below.
+#
+# 4.0.0 adds `facets.title`, in the `name` role, and this file declares it on no
+# kind. The facet-role registry of the taxonomy model (docs/spec/taxonomy-model.md) is closed at five members and four of
+# them had a facet here; this is the fifth. The decision-record entry declared
+# `title` until now, and its doctrine recorded that an entry cannot reach the
+# kinds of another entry, so the numbered specification series stayed unnamed.
+# That entry now requires the facet and declares it no longer.
+#
+# It is a major, and this file is not where the reason is. A package is the
+# taxonomy and the bundles it ships under one version and one digest, and five
+# kinds of the design-spec entry and one of evidence-and-obligation now name
+# `title` in their own `facets.require`. A consumer that selects either entry
+# and moves from 3.5.0 therefore holds documents that stop validating.
+# `headwater taxonomy diff` measured it against the corpus of this repository
+# before the bump: `instance_validity` BROKEN, 41 failed, `consequence` BROKEN,
+# 41 of them, and the run printed "a dimension is broken, so this change
+# requires a major version". The taxonomy model (docs/spec/taxonomy-model.md, Versioning by measured compatibility) is
+# what that sentence reads, and the number here obeys the measurement rather
+# than the shape of the edit. Read the two paragraphs together: a facet that
+# reaches no kind is additive, and a package that ships a bundle requiring it is
+# not, and only the second is what a consumer fetches.
+#
+# The artifact ships no migration payload, and `taxonomy diff` says so on every
+# run of this transition. Distribution and federation (docs/spec/distribution-and-federation.md, The migration payload) gives a step three
+# subjects, `facet_value`, `kind` and `overlay_address`, and a facet that became
+# required is none of the three: there is no old value for a `facet_value` step
+# to move. So the payload vocabulary cannot state this move at all. Distribution and federation (docs/spec/distribution-and-federation.md) rules
+# what that means, in its own words: "The vocabulary holds no fourth subject for
+# this class, and that is a ruling rather than an omission." A consumer of 4.0.0
+# therefore waits for no fourth subject, and no later release of this package
+# supplies one. `headwater infer --owner <name> --write` records the pair set as
+# adoption debt, and `headwater check` then reports each pair as
+# `migration-pending` until an author supplies the value under an open task. Two
+# measurements reopen the ruling, and distribution and federation (docs/spec/distribution-and-federation.md) holds both.
+#
+# 3.4.0 adds `OB-MIG-1` and `CT-MIG-1`, which are the obligation and the
+# control behind `adoption.task.expired`. Nothing is removed and nothing
+# already declared changes meaning, so it is a minor. What a consumer meets is
+# a rule that reads a member the adoption block has carried since Q12's
+# migration payload shipped: a task's own `until`, compared against the
+# injected clock. Distribution and federation (docs/spec/distribution-and-federation.md) already said a migration state past its expiry is a
+# finding against the owner, and until now nothing raised it.
+#
+# 3.3.0 adds `OB-REL-6` and `CT-REL-6`, which are the obligation and the
+# control behind `relation.target.suspect`. Nothing is removed and nothing
+# already declared changes meaning, so it is a minor. What a consumer meets is a
+# rule that reads an instance attribute this package has never declared and that
+# an adopter declares on a relation of its own: an importer writes
+# `verified_revision` onto every edge it makes, and until now nothing compared
+# it against the revision the snapshot pins today. A consumer that declares no
+# relation with `created_by: import` meets no instance of it at all.
+#
+# 3.3.0 is also the first publish since the `standards-spec` and `brd-prd`
+# library entries were authored, so the artifact carries both of them for the
+# first time. Neither is bound by this repository's own pin and neither removes
+# or redefines anything, so the two are additive on the same terms as the rule
+# above. A consumer that binds one of them meets a whole tradition where the
+# 3.2.0 artifact held nothing.
+#
+# 4.3.0 adds `OB-WARRANT-2` and `CT-WARRANT-2`, which are the obligation and the
+# control behind `warrant.evidence.unsupported`. Nothing is removed and nothing
+# already declared changes meaning, so it is a minor. What a consumer meets is a
+# rule that reads two members of the provenance block this package has never
+# declared and never could: the block belongs to the engine, and authoring and lifecycle (docs/spec/authoring-and-lifecycle.md) has
+# ruled since it was written that a pointer at an `asserted` document does not
+# support `evidenced`. Until now nothing held a corpus to that sentence. The
+# rule reads the `evidence` relation family, so a consumer that declares no
+# relation of that family meets no instance of it at all.
+#
+# 3.2.0 adds `OB-LIFE-4` and `CT-LIFE-4`, which are the obligation and the
+# control behind `lifecycle.deletion.not_permitted`. Nothing is removed and
+# nothing already declared changes meaning, so it is a minor. What a consumer
+# meets is a rule that reads a member both regimes of this package have written
+# since 1.0.0: `retain_terminal: true` said that a document at the end of a
+# regime is kept, and until now no component read it, so the promise was one
+# the taxonomy made and could not keep.
+#
+# 3.1.0 adds `OB-LIFE-3` and `CT-LIFE-3`, which are the obligation and the
+# control behind `lifecycle.dependency.on_terminal`. Nothing is removed and
+# nothing already declared changes meaning, so it is a minor. What a consumer
+# meets is a rule that reads a declaration this package has carried since 1.0.0:
+# `core.requires` names the `succession` family `lifecycle_sensitive`, and until
+# now nothing held a document against it.
+#
+# 3.0.0 takes one edge out of `standard`. `current` no longer joins
+# `discharged`, and `discharged` moves to a second regime, `obligation`, which
+# no kind of this package binds and which the decision-record bundle binds on
+# `obligation_record`. A consumer whose own kind stands at `discharged` under
+# `standard` is reported by `lifecycle.state.not_admitted` until it binds a
+# regime that names the state, so this is a removal and it is a major.
+#
+# 2.1.0 said that "a consumer that never writes the value never meets it", and
+# that was the wrong reassurance. The value was reachable by every kind that
+# bound the one regime, and so were `superseded` and `deprecated` before it.
+# [#219](https://github.com/headwater-ai/headwater/issues/219) measured the
+# class and this version closes it.
+#
+# 2.1.0 added `discharged`, one edge into it, `OB-LIFE-1` and `CT-LIFE-1`.
+#
+# 2.0.0 was a major, and both halves of that change earned it. `decision_id` no
+# longer declares a namespace, so a consumer that declared none resolves to a
+# refusal until it does, and the pattern renders the namespace first, so an
+# identifier already minted under 1.0.0 no longer matches.
+#
+# This number stands in two files. `package.yml` beside this one declares it as
+# well, and that file is the one every consumer-facing reader takes it from.
+# The two are required to agree: `resolve::package::agrees` refuses the package
+# on load where they differ, and it names both files and both numbers. A bump
+# moves both or neither. `package.yml` states why the value is declared twice.
+#
+# 5.10.0 restates one obligation, `OB-PLACE-2`, and the promotion threshold
+# of its control, `CT-PLACE-2` (#2302). A bound facet now takes its value
+# from its folder: a document that states none is complete, and every
+# reader reads the folder's value. So `OB-PLACE-2` asks only that a stated
+# value does not differ from a strictly bound folder. A shelf declares a
+# binding that a stated value may override with `overridable`, a member
+# of the meta-schema at 0.16.0. A stated value that equals the folder is a
+# restatement, and `CT-PLACE-1` carries it: `shelf.placement_is_primary`
+# reports it as a warning, so a strict run stays green on upgrade. This
+# reverses the 4.30.0 statement that the facet was the one exception to
+# `OB-PLACE-1`. HW-DR-0139 records why. No rule id is added or removed, so
+# it is a minor. `requires_engine` did not move in this source: the floor
+# can name the engine release that ships #2302 only once the workspace
+# carries that version, which is the release commit. 5.10.0 is never
+# tagged, and 5.10.1 below carries the floor.
+# Migration: none before the upgrade. After it, a value that a document
+# states and that equals its folder is a warning, and the remedy is to
+# delete the line. A value that differs from a strictly bound folder was an
+# error before and is one now.
+#
+# 5.10.1 changes prose and no rule. The diataxis doctrine and the comment of
+# its bundle stop recommending `shelves.<s>.group_by`, which meta-schema
+# 0.17.0 removes, because no crate read it (#2263). They name a
+# `{reader_mode}` segment of a shelf path instead, so that the folder supplies
+# the value (HW-DR-0139). No rule id is added or removed, so it is a patch.
+# At the engine 0.9.0 release commit, `package.yml` beside this file raises
+# `requires_engine` from `>=0.8.7 <2` to `>=0.9.0 <2`. An engine at 0.8.9
+# does not read the folder value of a bound facet (#2302), which the 5.10.0
+# form of `OB-PLACE-2` rests on, so it would install the package and skip
+# that reading without a word. With the floor, that engine refuses the
+# package at install and names both versions. Migration: upgrade the engine
+# to 0.9.0 or later first.
+#
+# 5.9.0 changes one bundle and nothing in this file but the version. The
+# decision-record bundle adds a facet, `owner`, a free string with `type:
+# string`, and `obligation_record` names it under `facets.optional`. It is the
+# person or the team that answers for a record, and `headwater sweep report`
+# prints it in the obligation record that a reading which disagrees with its
+# code proposes (#2021). `facet.value.blank` reads it, so a blank owner is an
+# error. No record owes one, so it is a minor. `requires_engine` does not move:
+# every engine the floor admits reads `facets.optional` and `type: string`.
+# Migration: none. Every record that passed under 5.8.1 passes under this one.
+#
+# 5.8.1 changes no declaration in this file. `package.yml` beside it raises
+# `requires_engine` from `>=0.8.6 <2` to `>=0.8.7 <2`, because an engine at
+# 0.8.6 installs 5.7.0 and 5.8.0 without refusal and skips the rules that
+# they add: `harvest.live.*`, `corpus.identifier.clash`, `corpus.search.unread`
+# and `harvest.pin.schemes_unstated`. With the new floor, that engine refuses
+# the package at install and names both versions. 5.7.0 and 5.8.0 are never
+# tagged, so 5.8.1 is the first release that carries their controls.
+# Migration: upgrade the engine to 0.8.7 or later first.
+#
+# 5.8.0 adds one obligation, `OB-ID-6`, with three controls, `CT-ID-6`,
+# `CT-ID-7` and `CT-ID-8`, over the rules `corpus.identifier.clash`,
+# `corpus.search.unread` and `harvest.pin.schemes_unstated` (#2219, #2221).
+# The engine finds every corpus of a repository and compares the identifier
+# schemes of each pair, and it compares the schemes that a pinned export
+# states with those of the tier, of every other pin and of every live sibling.
+# Migration, in three parts. A repository that holds two corpora whose schemes
+# can spell one identifier gets an error until one scheme changes, or
+# `.headwater/corpora.yml` at the git top level skips one corpus or allows the
+# pair. A repository that holds a `.headwater/taxonomy.yml` with no lock
+# beside it, such as a worked example, gets an error until that path is on
+# the skip list. A tier that pins an export below export version 1.4 gets an
+# error until the source is exported again and the new digest is pinned. The
+# engine range does not move.
+#
+# 5.7.0 adds one obligation, `OB-HARV-1`, with three controls, `CT-HARV-1`,
+# `CT-HARV-2` and `CT-HARV-3`, over the rules `harvest.live.unread`,
+# `harvest.live.cycle` and `harvest.live.outside_export` (#2219). A `harvests`
+# entry that names `corpus` and `export` reads a corpus in the same
+# repository live, and the three rules report an entry that the run could not
+# read. Migration: none. A corpus that declares no live entry gets no finding
+# from any of the three, and the engine range does not move.
+#
+# 5.6.1 changes no declaration in this file. `package.yml` beside it raises
+# `requires_engine` from `>=0.8.5 <2` to `>=0.8.6 <2`, because an engine at
+# 0.8.5 installs 5.4.0, 5.5.0 and 5.6.0 without refusal and skips the rule
+# that each one adds (#2023). With the new floor, that engine refuses the
+# package at install and names both versions. 5.4.0, 5.5.0 and 5.6.0 are
+# never tagged, so 5.6.1 is the first release that carries their controls.
+# Migration: upgrade the engine to 0.8.6 or later first.
+#
+# 5.6.0 adds one obligation, `OB-REL-16`, with one control, `CT-REL-16`,
+# which names the rule `relation.citation.undeclared` (#2023). A file inside
+# the declared scope of a `comment-scan` anchor kind that cites a minted
+# identifier, where the document of that identifier declares no edge onto the
+# file, gets one warning on that document. Where one relation admits the pair,
+# the finding carries the half that writes the edge, so `--fix` writes it.
+# The control is advisory with promotion criteria, because a citation can be
+# wrong, and then the remedy is an edit of the comment. Nothing is removed and
+# nothing already declared changes meaning, so it is a minor. Migration: none.
+#
+# 5.5.0 adds one obligation, `OB-REL-15`, with one control, `CT-REL-15`,
+# which names the rule `relation.source.body_changed` (#2020). Under
+# `--change`, the rule reports a reading stamp on an edge whose declaring
+# document changed its body in the change, where the change states no
+# re-reading of the edge. It carries no patch and it removes no stamp. The
+# control is advisory with promotion criteria, because the remedy is a
+# re-reading, which no fix can perform. Nothing is removed and nothing already
+# declared changes meaning, so it is a minor. Migration: none.
+#
+# 5.4.0 adds one relation, `overrides`, with the inverse `overridden_by`, and
+# one obligation, `OB-REL-14`, with one control, `CT-REL-14`, which names the
+# rule `relation.attribute.diverged` (#1721). `overrides` is the adjudication
+# edge that Q18 closed on: a decision that settles a live disagreement
+# overrides the decision whose effect it displaces, and the loser stays
+# `current`. Its source-owned `scope` attribute names the part of the loser
+# that the winner displaces, so one loser can carry several winners, each for
+# a different part. Before this release the edge resolved nowhere, and
+# `$package.optional.overrides` named nothing. The rule reports a back-link
+# whose source-owned attribute differs from the value its source end writes,
+# on the back-link, and `--fix` copies the value from the source. The control
+# is advisory with promotion criteria, because the remedy is mechanical and
+# the severity is already an error. Nothing is removed, so it is a minor by
+# the question the taxonomy model asks of `consequence`: every check that
+# passed still passes, and every check that failed still fails. `headwater
+# taxonomy diff` over this repository reports `consequence` BROKEN, 1 failed,
+# and so asks for a major. The one break is `relation.mention.undeclared`
+# over the corpus, which fails before and after at the same 1179 locations.
+# 57 of its messages, each about a decision that names another decision, now
+# list `overrides` among the relations the taxonomy offers. The diff compares
+# the text of each finding, so a longer list of offers reads as a change. The
+# owner rules between this minor and a major before the tag.
+# Migration: none for a corpus that declares no `overrides` of its own. An
+# overlay that adds `relations.overrides` adds a key the base now declares,
+# so drop the line, or write it as an `override` of the base declaration.
+#
+# 5.3.0 changes one bundle and nothing in this file but the version. The
+# decision-record bundle moves `waiting_on` on `obligation_record` from
+# `facets.require` to `facets.require_when: {waiting_on: {status: current}}`,
+# so a discharged record may omit the facet and an open one still owes it
+# (HW-DR-0119, #2161). `facets.require_when` is a member that engines before
+# 0.8.5 do not read, so `requires_engine` in `package.yml` rises to `>=0.8.5`.
+# The requirement only narrows, so it is a minor. Migration: none. Every
+# record that passed under 5.2.0 passes under this one.
+#
+# 5.2.0 adds one control, `CT-COV-5`, and no obligation. It names the rule
+# `generated.marker.unclaimed`: a file that carries the generated-file marker
+# at a path that no projection declaration of the taxonomy can write is an
+# error from `headwater check` alone (HW-OBL-0038, #1491). The census routes a
+# marked file to no check and leaves it to `headwater generate --check`, so a
+# corpus whose gate runs `headwater check` alone passed a document that one
+# marker line had taken out of every check. The control discharges `OB-COV-2`
+# rather than `OB-COV-1`, because the file is classified, as generated, and
+# the defect is that the claim which routes it to no check is one nothing
+# holds. The control is advisory with promotion criteria. Nothing is removed,
+# so it is a minor. Migration: a marked file at a path no declaration writes
+# passed `check --strict` before and fails one now. Delete the file or restore
+# the declaration.
+#
+# 5.1.0 adds one obligation, `OB-WARRANT-6`, and one control, `CT-WARRANT-6`,
+# which names the rule `provenance.shape.invalid`: the provenance block of a
+# document is a mapping of the seven members that authoring and lifecycle
+# (docs/spec/authoring-and-lifecycle.md) states, each of the kind it states,
+# so a misspelled `warant:` key, a member outside the seven, a mapping where a
+# scalar belongs or a block that is not a mapping is an error that names the
+# member (HW-OBL-0030, #1492). Before, both warrant rules read a block with a
+# misspelled `warrant` key as one that declares no warrant, and a strict run
+# passed it. The control is advisory with promotion criteria. Nothing is
+# removed, so it is a minor. Migration: a document whose provenance block
+# holds a member outside the seven, or a member of another kind, passed a
+# strict run before this release and fails one now. Correct the spelling of
+# the member, or remove it.
+#
+# 5.0.0 changes the design-spec bundle and nothing in this file. It deletes
+# `facets.sequence`, drops it from the `require` lists of `design_spec`,
+# `decision_register` and `obligation_register`, and lays out `spec_series` as
+# `{slug}.md` where it was `{sequence:02d}-{slug}.md`. It adds `builds_on`, a
+# `derivation` relation whose nucleus is the part built on, so the series keeps
+# a reading order with no number (HW-DR-0117, #2137). The owner ruled a major
+# with a deletion and no deprecation, and the measurement agrees. `headwater
+# taxonomy diff` over the n8n fixture reports `instance_validity` BROKEN and
+# `consequence` BROKEN, 4 failed each: each of the four documents fails one
+# requirement fewer, which is a check that changed what it decides. Over this
+# repository it reports `projection` BROKEN, 1 of them, the generated register
+# that loses its `sequence:` line. The package ships its first migration
+# payload, `migrations/4-to-5.yml`, with one `overlay_address` step from
+# `facets.sequence` to nothing. Migration: run `taxonomy migrate --apply`,
+# delete each overlay entry under `facets.sequence`, and replace a layout
+# override that names `{sequence...}`. A numbered file name and a `sequence:`
+# line left on disk raise no finding.
+#
+# 4.31.0 adds two obligations, `OB-FACET-4` and `OB-SECT-2`, and three controls. `CT-FACET-4`
+# names the rule `facet.value.not_of_type`: a document facet value is of the
+# type its declaration states, so a date that no calendar has, a word in a date
+# field or a mapping where the declaration says `date` is an error that names
+# the value and the type (HW-OBL-0171, #1492). `CT-COV-4` binds
+# `shelf.discriminator.unresolved`, which #1491 added, to `OB-COV-1`, because a
+# document on a heterogeneous shelf whose discriminator names no kind is a file
+# the census did not classify. `CT-SECT-2` binds `scaffold.placeholder.unwritten`,
+# which #1491 added, to `OB-SECT-2`: a document still holds a prompt that the
+# scaffolder wrote for a person to replace (HW-OBL-0113). The three controls
+# are advisory with promotion criteria. Nothing is removed, so it is a minor. Migration: a document whose
+# date facet holds a value such as `2026-02-30`, or whose typed facet holds a
+# null, a list or a mapping, passed a strict run before this release and fails
+# one now. Write the value that the declaration states, or remove the key where
+# the kind does not require it.
+#
+# 4.30.0 adds one obligation, `OB-PLACE-2`, and one control, `CT-PLACE-2`,
+# which names the rule `shelf.bound_facet.disagrees`: a shelf path can bind a
+# facet to a whole segment, as in `docs/contexts/{context}/contracts/**`, and a
+# document on that shelf whose value for the facet is absent or differs from
+# its folder is an error that names both values. It is the one stated
+# exception to `OB-PLACE-1`, and the taxonomy model (docs/spec/taxonomy-model.md) says why. The control is advisory with
+# promotion criteria, because the remedy is a judgment between moving the file
+# and editing the value. Nothing is removed, so it is a minor (#2101).
+# Migration: a shelf path segment that is exactly `{name}` was a literal folder
+# called `{name}` before this release, and it binds the facet `name` now. Where
+# no facet `name` is declared, `taxonomy validate` refuses the shelf and says
+# so. Where one is declared, a document in a folder literally called `{name}`
+# reads `{name}` as its bound value and `shelf.bound_facet.disagrees` reports
+# it. Rename such a folder and its segment before you adopt this release.
+#
+# 4.29.0 adds one obligation, `OB-REL-13`, and one control, `CT-REL-13`,
+# which names the rule `relation.scope.unmatched`: a governed scope pattern
+# that matches no entry of the tree is an error that names the pattern, as
+# `headwater taxonomy validate` already refuses it. The control is advisory
+# with promotion criteria, because the remedy is a rewrite of a pattern and
+# not mechanical. Nothing is removed, so it is a minor (#2099).
+#
+# 4.28.0 adds one obligation, `OB-AGENT-1`, and one control, `CT-AGENT-1`,
+# which names the rule `projection.budget.exceeded`: an agent rule file past
+# the byte budget its `agent_rules` projection declares is a warning that names
+# the file or the projection. The control is permanently advisory, because the
+# remedy is a rewrite or a choice of budget. Nothing is removed, so it is a
+# minor (#2090).
+#
+# 4.27.0 adds one projection to one library entry and removes nothing, so it
+# is a minor. The base taxonomy is unchanged. `requirement-verification`
+# declares a `relation_view` from its requirement shelf through `verified_by`,
+# `proven_by` and `cited_in`, the traceability matrix of HW-DR-0114 (#2018).
+# The bundle uses the `relations` member that this engine reads first.
+#
+# 4.26.0 adds one obligation, `OB-LOCK-1`, and one control, `CT-LOCK-1`, which
+# names the rule `taxonomy.lock.stale`: a lock that its sources no longer
+# resolve to is an error on the source that moved. The control is blocking at a
+# final posture. Nothing is removed, so it is a minor (#1975).
+#
+# 4.25.0 adds one library entry, `requirement-verification`, and removes
+# nothing, so it is a minor. The base taxonomy is unchanged. The entry carries
+# the requirement, the acceptance criterion and the verification of ISO/IEC/IEEE
+# 29148, the two relations that link them, the `comment-scan` anchor kind for a
+# test that cites a verification, and the two participation expectations. It
+# renames the three addresses that `brd-prd` holds, so an adopter can select
+# both entries (#2017).
+#
+# 4.24.0 adds one edge attribute and removes nothing, so it is a minor.
+# `governs` declares `verified_as`, the marker that says how its
+# `verified_revision` was recorded. `headwater check --fix --baseline` writes
+# `verified_as: baseline` beside a first digest that nobody read against the
+# target, so a baseline stays distinguishable from a stamp that records a
+# reading. A reading stamp drops the marker (#2016).
+#
+# 4.23.0 widens one statement and one promotion threshold, and adds and
+# removes no declaration, so it is a minor. OB-REL-12 now also covers a change
+# that removes the last governance edge onto a file inside the governed scope:
+# it drops or narrows a `governs` entry, or deletes the document that held one.
+# `relation.scope.ungoverned` reads the prior version of each document the
+# change carries to find such a file, so CT-REL-12's threshold names both
+# readings. A change to the scope itself is still not read (#1573).
+#
+# 4.22.0 adds one obligation and its control, and removes nothing, so it is a
+# minor. OB-REL-12 states that a change which adds a file inside the governed
+# scope also adds an edge that governs it. CT-REL-12 binds
+# `relation.scope.ungoverned` to it, advisory with promotion criteria. The
+# rule's baseline is the change, so the package stores no figure, and a corpus
+# that wants the ratchet to stop a merge promotes the control to `blocking`
+# with an overlay `override` (#1573).
+#
+# 4.21.0 adds one facet, `former_ids`, in the seventh facet role,
+# `former_identifier`, and removes nothing, so it is a minor. A document whose
+# identifier changed lists the old values there, and the identifier index
+# resolves each one to the document, so an edge, `explain` and `route` written
+# to the old value still reach it. A former identifier is never reused, so one
+# that equals another identifier is `identifier.claimed_twice` (#2025).
+#
+# 4.20.0 adds one obligation and its control, and removes nothing, so it is a
+# minor. OB-REL-11 states that no top-level front-matter key names a declared
+# relation, because the graph reads edges from the relations block alone and
+# a relation written beside it declares no edge. CT-REL-11 binds
+# `relation.key.outside_block` to it, advisory with promotion criteria, and the
+# rule's finding is an error that `check --fix` moves under the block (#1639).
+#
+# 4.19.1 changes the meaning of no declaration. The engine now reads
+# `posture` at the strict gate (#2015), so the comment at the head of
+# `controls` says what `blocking` does, and the final-posture reasoning of
+# CT-LIFE-6 no longer says that its warning passes a strict run.
+#
+# 4.19.0 adds one obligation and its control, and removes nothing, so it is a
+# minor. OB-REL-10 states that a document whose prose names another document's
+# identifier declares the relation the taxonomy offers for the pair, or means
+# the mention as an aside, and CT-REL-10 binds `relation.mention.undeclared` to
+# it, permanently advisory (#1977).
+#
+# 4.18.0 adds one obligation and its control, and removes nothing, so it is a
+# minor. OB-LIFE-8 states that a document which replaces another over a
+# relation that writes a state onto its target does not stay at its initial
+# state while the target stays live, and CT-LIFE-8 binds
+# `lifecycle.state.set_after_initial` to it, permanently advisory (#1973).
+#
+# 4.17.0 adds one obligation and its control, and removes nothing, so it is a
+# minor. OB-WARRANT-5 states that a document at the initial state of its
+# regime does not also say a person accepted it, and CT-WARRANT-5 binds
+# `warrant.acceptance.at_initial` to it, permanently advisory (#1832).
+#
+# 4.16.3 changes no declaration in this file. It takes the six doctrine
+# sentences of 4.16.2 out again, because the tuning try that measured them
+# was not kept (#1777). The doctrine of each bundle is the text of 4.16.1.
+#
+# 4.16.2 changes no declaration in this file. The doctrine of four bundles
+# gains one sentence for each of six relations (#1777). The doctrine ships in
+# this package, so the number moves.
+#
+# 4.16.1 changes no declaration in this file. Finding 6 of the decision-record
+# doctrine said that no rule reads a declared `invalid_when`, and linked a
+# fixtures section about something else. `relation.pair.invalid` has read it
+# since #1535, so the finding now says so and links the section where the
+# fixtures plant the pair (#1492). The doctrine ships in this package, so the
+# number moves.
+#
+# 4.16.0 declares `write_when` on every concrete kind of this file and of its
+# six bundles, 18 kinds, which meta-schema 0.10.0 admits: one sentence that
+# says when an author or an agent writes a document of the kind, and that
+# `headwater taxonomy kinds` prints (#1580). A kind that declares none reads
+# as before, so it is a minor. It follows 4.15.0.
+#
+# 4.15.0 declares `evidence_at: from` on `relations.discharges` in the
+# `decision-record` bundle, which meta-schema 0.9.0 admits: the evaluation at
+# the source end is the evidence for the obligation at the target end
+# (HW-DR-0103, #1511). A relation that declares nothing reads as before, so it
+# is a minor. It follows 4.14.0.
+#
+# 4.14.0 adds eleven obligations and thirteen controls, one control for each
+# rule that reached no obligation: `OB-FACET-3`, `OB-WARRANT-3`,
+# `OB-WARRANT-4`, `OB-LIFE-7`, `OB-REL-8`, `OB-REL-9`, `OB-PIN-1`,
+# `OB-LANG-4`, `OB-SURF-1`, `OB-SURF-2` and `OB-REG-3`, and the controls that
+# name the rules behind them. `OB-REL-9` binds `relation.pair.invalid`, which
+# #1491 added. The three pin controls are blocking at a final posture, and the
+# other ten are advisory. Nothing is removed, so it is a minor (HW-OBL-0170, #1492). It
+# follows 4.13.0.
+#
+# 4.13.0 changes doctrine and comments and no declaration. The library pages
+# stop saying that composition between two entries is blocked: HW-DR-0095
+# (Q67) lets an entry write into an entry it names in `requires`, and the
+# pages now say so and cite the fixture that runs it. The history comment of
+# 4.6.0 below is corrected. The owner named it a minor rather than a patch
+# (#1337). It follows 4.12.0.
+#
+# 4.12.0 adds `OB-REL-7` and `CT-REL-7`, which are the obligation and the
+# control behind `relation.target.is_source`. Nothing is removed and nothing
+# already declared changes meaning, so it is a minor. What a consumer meets is
+# a new finding: a relation entry that names the document that declares it,
+# in any family except `association`, which the taxonomy model (docs/spec/taxonomy-model.md) lets point at its own
+# document (#1232). It follows 4.11.0.
+#
+# 4.11.0 adds `OB-LINK-3` and `CT-LINK-3`: a prose link whose text is exactly
+# the identifier of a document reaches the document that carries it (#1213). It
+# is a minor because a new rule reports a defect that no earlier version read.
+# A consumer corpus with no such link gains one obligation and one control in
+# its register, and no finding. It follows 4.10.0.
+#
+# 4.10.0 adds `OB-LIFE-6` and `CT-LIFE-6`, which are the obligation and the
+# control behind `lifecycle.state.not_set_by_edge`. The rule came with the
+# engine in #1198 and reached no obligation of this package, so the register
+# reported that it names none. Nothing is removed and nothing already declared
+# changes meaning, so it is a minor. What a consumer meets is that each finding
+# of the rule now names `OB-LIFE-6`, and that the register counts one more
+# obligation and one more blocking control. The rule and its severities do not
+# change: a live target that an incoming edge sets to another state is an
+# error, and a target already terminal at another state is a warning (#1212).
+# It follows 4.9.2 (#1191).
+#
+# 4.9.2 changes the starter doctrine and nothing else. Its *Your writing
+# profile* paragraph now names `outside_root` as the second route by which a
+# language regime reaches prose, as HW-DR-0084 promised once the engine read
+# it (#1191). No rule reads the doctrine, so this is a patch. It takes a new
+# version rather than new bytes under 4.9.1, because one version that names
+# two digests is drift. It follows 4.9.1.
+#
+# 4.9.1 changes the promotion threshold of `CT-ID-5` and nothing else. The
+# threshold said that `identifier.claim.stale` reports nothing for a claimant
+# the corpus no longer holds, and that stopped being true when the rule began to
+# report a claim whose one holding document is at another path (#1106). The
+# threshold now states the three cases the rule tells apart by what it sees, and
+# the one case in which it can still give a false positive. It also corrects
+# the brd-prd, standards-spec and design-spec bundles, whose comments and
+# doctrine said that the run which opens a document from another writes both
+# halves of a required relation. Since HW-DR-0086 (#1168) that run writes the
+# new document's half and defers the far half until the new document leaves
+# its initial state. No rule reads a threshold or a comment, so this is a
+# patch. It follows 4.9.0 (#569).
+#
+# 4.9.0 adds `OB-LIFE-5` and `CT-LIFE-5`, which are the obligation and the
+# control behind `lifecycle.dependency.on_initial`. Nothing is removed and
+# nothing already declared changes meaning, so it is a minor. What a consumer
+# meets is a new advisory finding: a live document that declares any relation
+# to a document at an initial state is reported, unless the relation writes a
+# state onto its target. The rule does not read `lifecycle_sensitive`, because
+# this package marks nothing beyond `succession` and a draft has no record to
+# cite (#569). It follows 4.8.0 (#955).
+#
+# 4.8.0 changes the value of two bundle declarations and removes nothing.
+# `discharges` in the decision-record bundle and `cites_evidence` in the
+# design-spec bundle declare `created_by: author` where they declared `hook`,
+# because a person types either line and no verb, hook or agent proposes it
+# (HW-DR-0083, HW-OBL-0105, #955). No relation this package ships now declares
+# `hook`. No check reads the actor, so no finding changes. `headwater taxonomy
+# audit` moves both relations from the `hook` row to the `author` row, so a
+# consumer's audit report changes, and that makes it a minor rather than a
+# patch. It follows 4.7.0 (#1129).
+#
+# 4.7.0 changes the value of two declarations and removes nothing. `governs`
+# and `traces_to` declare `created_by: agent` where they declared `hook`,
+# because no verb writes either edge: a session proposes the line and a person
+# types it (HW-DR-0083, #955). No check reads `hook` or `agent`, so no finding
+# changes. `headwater taxonomy audit` moves both relations from the `hook` row
+# to the `agent` row, so a consumer's audit report changes, and that makes it a
+# minor rather than a patch. The brd-prd doctrine and bundle comment that
+# described the base `traces_to` as hook-created say `agent`. It follows 4.6.2
+# (#937).
+#
+# 4.6.2 changes no declaration in this file. The comment above `controls`
+# states that the `commit` of an observation entry is provenance, that the
+# engine checks it for form and never for ancestry, and that the process of the
+# adopter keeps it honest (#937). It follows 4.6.1 (#350).
+#
+# 4.6.1 changes no declaration in this file. The doctrine of each bundle and
+# the library index `bundles/README.md` now open with front matter, because
+# this repository types them as corpus prose and checks them (#350). A consumer
+# vendors those pages and reads them, and no rule of a consumer reads the new
+# front matter, so this is a patch. The index also links each entry at its
+# `doctrine.md` rather than at its bare directory, which no site serves a page
+# for. It follows 4.6.0 (#952).
+#
+# 4.6.0 declares `verified_revision` as an instance attribute of `governs`,
+# edge-owned, and widens `OB-REL-6` from an edge an import wrote to every edge
+# whose target a resolver states a revision for (#952). `source-tree` now
+# answers a digest of the bytes a `code_path` anchor matched, and
+# `relation.target.suspect` compares it against the digest recorded on the
+# edge, so a `governs` edge goes suspect when the code it governs changes.
+# Nothing is removed, and no edge a consumer holds is reported until its author
+# records a digest, so it is a minor. What a consumer meets is one `Info`
+# finding on an unrecorded `governs` entry of a document that a change
+# re-verified (since #1259), with a fix that records the digest. It follows
+# 4.5.0 (#853).
+#
+# 4.5.0 declares `lifecycle_sensitive: true` on `supersedes`. HW-DR-0065 lets a
+# relation state for itself that its ends have a lifecycle, and the core
+# satisfier now reads that member as well as `on_target: {set_state: ...}`, so
+# a requirement on a family whose relations write no state can be met (#853).
+# `supersedes` met the base's own `succession` requirement through `on_target`
+# already, and it still does: the member states in the word the requirement
+# uses what the effect implies. Nothing removed and nothing already declared
+# changes meaning, and a taxonomy pinned to 4.4.2 still satisfies the core with
+# a new engine, because the satisfier keeps the `on_target` reading. So this is
+# a minor.
+#
+# 4.4.2 changes no declaration in this file. `conformance.yml` beside it names
+# `headwater init --git --git-config` in the remediation text of
+# `hooks.installed`, where it named `.githooks`, a directory of the repository
+# that maintains this package and of no adopter (#974).
+#
+# 4.4.1 changes no declaration in this file. `conformance.yml` beside it names
+# `headwater-ai/headwater/integrations/headwater-check` in the remediation
+# text of `checks.wired` and `gates.required`, so the attestation prompt for
+# each carries a recipe rather than a bare instruction. One package version
+# covers every content file it publishes, this one included, so the number
+# here moves with a change to either.
+version: 5.10.1
+
+purposes:
+  rationale:
+    intent: explain why a choice was made and what it forecloses
+    answers: ["why is it this way", "what was rejected", "what does this constrain"]
+  behavior:
+    intent: state what the system does, as it is now
+    answers: ["what does this component do", "what may I rely on"]
+
+# `discharged` is the third terminal state, and it is here because the first two
+# say the wrong thing about a document whose subject was settled. `superseded`
+# names a successor and `deprecated` says nothing replaced it. A record of
+# something a corpus owed, which the corpus then paid, is neither: the work was
+# done and the record is the receipt.
+#
+# The vocabulary is one list and a kind takes the part of it that its own
+# lifecycle regime names. `standard` names four of these five and `obligation`
+# names the fifth, so `discharged` is out of reach of a kind whose documents are
+# never owed anything. That is the whole of the per-kind restriction: no member
+# on `kind` says it, and the two declarations that do say it were already in the
+# language. `lifecycle.state.not_admitted` reads a document against it, and
+# `lifecycle soundness` asks for reachability across the family rather than
+# inside each regime, which is what makes a second regime declarable at all.
+
+vocabularies:
+  lifecycle_state:
+    - {value: draft,      role: initial}
+    - {value: current,    role: live}
+    - {value: superseded, role: terminal-retained}
+    - {value: deprecated, role: terminal-retained}
+    - {value: discharged, role: terminal-retained}
+
+# Every facet declares `volatility`, and every enum value carries guidance. Both
+# are facet acceptance tests of the taxonomy model (docs/spec/taxonomy-model.md, Facet acceptance tests), and `taxonomy
+# validate` fails a facet that omits either. Four of the five facets here are
+# `mutable`, which is what keeps a value of any of them out of an identifier, a
+# path and a shelf pattern. `title` is the fifth and it is `stable`.
+#
+# The facet-role registry of the taxonomy model (docs/spec/taxonomy-model.md) is closed at five members, and this block
+# now declares one facet for each of them. `title` is the last of the five to
+# arrive here. The decision-record entry declared it first, because a log that
+# reads `HW-DR-0007` is not a log anybody reads, and its doctrine recorded that
+# an entry cannot reach the kinds of another entry: an `add` writes no address a
+# second entry already owns, and a bundle holds no `override`. So the shelf
+# where the defect was measured, the numbered specification series, stayed
+# unnamed. That doctrine named this file as the resolution, because the base is
+# the one source where vocabulary that several traditions need composes. This is
+# that move, and the entry that first declared `title` now requires it and
+# declares it no longer.
+#
+# `required: false` says only that this file requires it of nothing. A kind
+# takes the facet by naming it in its own `facets.require`, no kind here does,
+# and six kinds of the two bundles this package ships do. So an adopter who
+# selects no bundle reads the same requirements over the same documents, and an
+# adopter who selects `design-spec` or `evidence-and-obligation` reads one more
+# on six kinds. The version comment above states why the second reading is the
+# one that decided the number.
+
+facets:
+  status:
+    role: state
+    values: $vocabularies.lifecycle_state
+    required: true
+    volatility: mutable
+    guidance:
+      draft: the document is being written or argued over, and nothing may rely on it
+      current: the document states what holds now, and a reader may rely on it
+      superseded: a later document replaced this one, and the succession edge names it
+      deprecated: the document is no longer to be relied on, and nothing replaced it
+      discharged: the document recorded something the corpus owed, the corpus paid it, and the record is kept as the receipt
+  status_since:
+    role: state_entered
+    type: date
+    required: true
+    volatility: mutable
+  last_verified:
+    role: freshness
+    type: date
+    stale_after_days: 180
+    volatility: mutable
+  summary:
+    role: scent
+    type: string
+    required: true
+    volatility: mutable
+  # The name a reader sees where a list of documents is rendered: a generated
+  # shelf index, a site navigation, a register. `summary` carries the scent role
+  # and it is a sentence; a reader who scans a list wants a name.
+  #
+  # `stable` and not `mutable`. The claim is the one the decision-record entry
+  # made when it declared this facet: a document is renamed by succession rather
+  # than by edit, so the value moves when the document is replaced and not while
+  # it stands. That reading also leaves the value legal in an identifier pattern
+  # and in a shelf layout, which a `mutable` facet may not enter.
+  title:
+    role: name
+    type: string
+    required: false
+    volatility: stable
+  # The identifiers a document carried before its current one (#2025). Authoring and lifecycle (docs/spec/authoring-and-lifecycle.md)
+  # says an identifier resolves without its document and is never reused, and a
+  # document whose identifier changed would otherwise break every edge, link
+  # and prompt that still names the old value. The index finds this facet by
+  # its role, `former_identifier`, and resolves each value to the document.
+  #
+  # `stable`: a value is added when the identifier changes and is then never
+  # taken back, because taking it back would orphan what still names it.
+  # `required: false` and no kind requires it, because most documents never
+  # change their identifier.
+  #
+  # No `type`. A facet type names the type of one scalar, and this facet takes
+  # a list: `type: string` makes `facet.value.blank` refuse every list as not
+  # one word. The index reads each item and skips one that is not a word.
+  former_ids:
+    role: former_identifier
+    required: false
+    volatility: stable
+
+# Two lifecycle regimes over one vocabulary, and the pair is the answer to "may
+# a kind narrow a value set". It may, where the facet is the one in the `state`
+# role, and the narrowing is the regime rather than a second list of values.
+#
+# `standard` is for a document that states something. It is written, it holds,
+# and it is either replaced or retired. `obligation` is for a document that
+# records something the corpus owes, which has one more ending: the corpus paid
+# it, and the record is the receipt. No kind of this package binds `obligation`,
+# and the decision-record bundle binds it on `obligation_record`, which is the
+# only kind in the library whose documents are owed.
+regimes:
+  lifecycle:
+    standard:
+      initial: draft
+      transitions: {draft: [current, deprecated], current: [superseded, deprecated]}
+      retain_terminal: true
+    obligation:
+      initial: draft
+      transitions: {draft: [current, deprecated], current: [superseded, deprecated, discharged]}
+      retain_terminal: true
+  voice:
+    declarative: {forbid: [future_intent, change_narration, phased_rollout]}
+  language:
+    default: {tag: en-US, controlled: none}
+
+anchors:
+  code_path: {resolver: source-tree}
+
+kinds:
+  governed_document:
+    abstract: true
+    facets: {require: [status, status_since, last_verified, summary]}
+  decision:
+    is_a: governed_document
+    purpose: rationale
+    write_when: a choice between alternatives was made, and a later reader would otherwise question it or undo it
+    identifier: {scheme: decision_id}
+    voice: declarative
+    lifecycle: standard
+    sections: {require: [Context, Decision, Consequences]}
+  specification:
+    is_a: governed_document
+    purpose: behavior
+    write_when: a behavior of the system was added or changed, and a reader must know what to rely on
+    voice: declarative
+    lifecycle: standard
+    sections: {require: [Scope, Behavior]}
+
+relations:
+  supersedes:
+    family: succession
+    from: [governed_document]
+    to:   [governed_document]
+    inverse: superseded_by
+    reciprocal: required
+    nuclearity: multinuclear
+    on_target: {set_state: superseded}
+    lifecycle_sensitive: true
+    created_by: scaffold
+  # Q18 closed on this edge: a decision that settles a live disagreement
+  # overrides the decision whose effect it displaces. The loser stays
+  # `current`, so the relation sets no state on its target, and only its
+  # effect goes for the part that `scope` names. One loser can carry several
+  # winners, one for each part, so the back-link is a list. `owner: source`
+  # puts the value on the winner, which is the document that states the
+  # ruling. The inverse half on the loser mirrors it, and
+  # `relation.attribute.diverged` reports a back-link whose value differs from
+  # its source. `core.requires` marks the succession family lifecycle
+  # sensitive, so the relation inherits that reading (#1721).
+  overrides:
+    family: succession
+    from: [decision]
+    to:   [decision]
+    inverse: overridden_by
+    reciprocal: required
+    cardinality: many
+    nuclearity: multinuclear
+    created_by: agent
+    attributes:
+      scope: {type: string, owner: source}
+  governs:
+    family: governance
+    from: [governed_document]
+    to:   [code_path]
+    cardinality: many
+    created_by: agent
+    # The digest of the bytes the target reached when the governing document
+    # was last verified against it. `relation.target.suspect` compares it
+    # against the digest `source-tree` states now. `headwater check --fix`
+    # records it on an edge that the run's change states was re-read (#1520),
+    # or as a baseline under `--baseline`, which records no reading.
+    # `verified_as: baseline` marks such a baseline, and a reading stamp drops
+    # it (#2016).
+    attributes:
+      verified_revision: {type: string, owner: edge}
+      verified_as: {type: string, owner: edge}
+  constrains:
+    family: governance
+    from: [decision]
+    to:   [decision]
+    created_by: agent
+  conflicts_with:
+    family: association
+    from: [decision]
+    to:   [decision]
+    reciprocal: symmetric
+    nuclearity: multinuclear
+    invalid_when: {both: {status: current}}
+    created_by: agent
+  traces_to:
+    family: evidence
+    from: [governed_document]
+    to:   [governed_document, code_path]
+    created_by: agent
+    # Q20 puts a cue on the referring end of a relation instance. `traces_to`
+    # is the one relation of this package whose `to` set already reaches
+    # plain prose (`governed_document`) rather than only an anchor, so it is
+    # the one instance a hand-added cue can sit beside without a second
+    # relation existing only to carry it. `owner: source` matches Q20: the
+    # document that names the target is the one that states why.
+    attributes:
+      cue: {type: string, owner: source}
+
+# `layout` names the file that `headwater new` writes on the shelf. The decision
+# shelf carries one because the tradition numbers its files, and `{seq}` is the
+# sequence of the identifier the run mints rather than a second copy of that
+# number in a facet. The specification shelf carries none, because a
+# specification is addressed by its subject and nothing numbers the shelf.
+#
+# `title` is the name a reader sees wherever an emitter prints the shelf: a
+# navigation group, the heading of the shelf's own index, the `<title>` of that
+# page and the entry a search returns for it. The key beside it is written for
+# a machine, and a key a reader meets is the defect
+# [#538](https://github.com/headwater-ai/headwater/issues/538) records. It is
+# optional, and a shelf that declares none is printed under its key.
+shelves:
+  decisions:      {path: docs/decisions/**,      homogeneous: true, kind: decision, layout: "{seq:04d}-{slug}.md", title: Decision records}
+  specifications: {path: docs/specifications/**, homogeneous: true, kind: specification, title: Specifications}
+
+# The namespace goes first and this package declares none.
+#
+# A published package cannot name the namespace. Its own would be inherited by
+# every corpus that adopts it, and a stand-in such as `repo` is a word every
+# adopter also writes, so two adopters would both mint `HW-DR-0001` and the
+# one thing a namespace is for would be gone. The consumer's overlay declares
+# it, and `taxonomy validate` refuses a resolved scheme that carries none.
+#
+# `{namespace}` opens the pattern because every system with a real namespace
+# renders it outermost, and because `^<namespace>-` is then an anchored match
+# for everything one corpus owns. [Q25](../../docs/decisions/0025-q25-where-the-namespace-goes-in-an-identifier-and-who-declares-it.md)
+# is the ruling.
+identifier_schemes:
+  decision_id: {pattern: "{namespace}-DR-{seq:04d}", allocation: reconcile-first}
+
+core:
+  requires:
+    - facet_role: state
+    - facet_role: freshness
+    - facet_role: scent
+    - purpose: rationale
+    - purpose: behavior
+    - relation_family: succession
+      lifecycle_sensitive: true
+
+projections:
+  - {kind: shelf_index, for: [decisions, specifications], output: "{shelf}/README.md"}
+
+# The assurance model (docs/spec/assurance-model.md, Obligations are data) rules that every finding names the obligation it
+# serves, and the check layer (docs/spec/check-layer.md) makes that a required method on a check. An obligation is
+# data, so it is declared here or it is nowhere. The set below is derived the
+# way the rest of this file is: one obligation for each check that these
+# declarations generate, and the three coverage obligations that the assurance model (docs/spec/assurance-model.md) states
+# for every corpus.
+#
+# The key is the identifier. `prevents` names a class of the documentation
+# defect taxonomy that the assurance model (docs/spec/assurance-model.md) walks, and no declaration in the language holds
+# that taxonomy yet.
+
+obligations:
+
+  OB-COV-1:
+    statement: Every file under the corpus root is classified, or reported as unclassifiable
+    rationale: The most broken document is the one that classification is most likely to miss, and a run that never saw it reports nothing about it
+    class: cohesion
+    prevents: process.maintenance
+    severity: high
+
+  OB-COV-2:
+    statement: Every classified document is routed to at least one check
+    rationale: A document that matched no check is indistinguishable from a document that passed every check
+    class: cohesion
+    prevents: process.maintenance
+    severity: high
+
+  OB-COV-3:
+    statement: Every run reports what it saw, classified, checked and skipped, with a reason for each skip
+    rationale: No findings across 380 of 412 documents is a different result from no findings across 412, and a report that cannot tell the two apart earns no trust
+    class: cohesion
+    prevents: process.traceability
+    severity: medium
+
+  OB-REL-1:
+    statement: A relation that requires reciprocity is declared at both of its ends
+    rationale: One half of a pair is a claim that the document at the other end never made
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-PLACE-1:
+    statement: A document does not restate in metadata what its placement already states
+    rationale: A restatement is a second truth that eventually disagrees with the first
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-PLACE-2:
+    statement: A document on a shelf whose path strictly binds a facet declares no value for that facet that differs from its folder, or a finding names both
+    rationale: The folder supplies the value of a bound facet, and every reader reads it, so a document that states none is complete. A stated value that differs gives a reader of the tree and a reader of the metadata two answers, unless the shelf declares the facet overridable
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-FACET-1:
+    statement: Every facet a kind requires is declared by every document of that kind
+    rationale: A facet nobody declared is a question the corpus cannot answer about itself, and the reader who asks it gets silence rather than a gap
+    class: cohesion
+    prevents: content.incomplete
+    severity: high
+
+  OB-FACET-2:
+    statement: A facet with a declared value set carries one of the values in that set
+    rationale: A value outside the set is a state that no reader, no query and no projection can act on, and it reads as a state rather than as an error
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-ID-1:
+    statement: An identifier is a string that the scheme its kind names admits
+    rationale: An identifier is minted to travel, so it appears in commit messages, tickets and agent prompts. A corpus can rewrite its own documents at any time and it can never rewrite somebody else's ticket, which is why an identifier outside its own namespace is unrecoverable rather than untidy
+    class: cohesion
+    prevents: content.inconsistent
+    severity: high
+
+  OB-REL-4:
+    statement: Every target a relation instance names resolves to a document or to an external anchor
+    rationale: An edge that resolves to nothing is a claim about a thing the corpus does not hold, and every query, projection and export over that relation inherits the claim while the report of it stops at the graph build
+    class: cohesion
+    prevents: content.inconsistent
+    severity: high
+
+  OB-REL-5:
+    statement: Every entry a relations block declares becomes an edge of the graph
+    rationale: A block the build could not read declares nothing, so the corpus is missing exactly the relations its author wrote down, and the author is the only person who ever sees the claim
+    class: cohesion
+    prevents: content.inconsistent
+    severity: high
+
+  OB-REL-6:
+    statement: An edge whose target a resolver states a revision for names that target at the revision the edge was verified against
+    rationale: An upstream item moves under an edge that nobody touched, so the corpus keeps asserting a claim that was checked against a state the far end has left. The pin says the snapshot advanced and says nothing about which document now carries a stale claim, and the author who could re-verify the edge is the one person the advance never reaches
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-REL-7:
+    statement: No relation instance outside the association family names the document that declares it as its target
+    rationale: The taxonomy model (docs/spec/taxonomy-model.md) keeps self-reference invalid in every family except association. An edge from a document to itself asserts nothing, as a document that draws on, governs, constrains or traces to itself does, or it asserts a contradiction, as a document that supersedes itself does. The target resolved and both kinds are admitted, so no other rule reports it, and the graph keeps an edge whose two ends are one node
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-ID-2:
+    statement: A document that a relation may name declares one identifier that names it
+    rationale: A document with no identifier is neither end of any edge, so every relation it declares and every relation that names it is lost while the document itself is reported as classified and checked
+    class: cohesion
+    prevents: content.incomplete
+    severity: high
+
+  OB-ID-3:
+    statement: No two documents of a corpus claim one identifier
+    rationale: An identifier that names two documents names neither, so a target that reaches for it binds to whichever the index saw first while the other becomes unreachable, and both authors wrote a well-formed identifier that their scheme admits
+    class: cohesion
+    prevents: content.inconsistent
+    severity: high
+
+  OB-ID-4:
+    statement: Every identifier a reconcile-first scheme has minted is recorded in the identifier claim store
+    rationale: An allocator that reads only the tree reads a lower bound twice over, on every value ever allocated and on every value another branch has already taken, so two branches cut from one state both mint the same number, each one passes every check on its own, the file names differ and the merge is silent. The pair first exists after the second merge, when no gate is looking at either change
+    class: cohesion
+    prevents: content.incomplete
+    severity: high
+
+  OB-ID-5:
+    statement: A claim of the identifier store names the document that holds the identifier it records
+    rationale: A claim that names the wrong document, or names none at all, records a mint that did not happen, and the store is the one artifact a later allocator trusts about what is already spent. A claim with no claimant is worse than an absent one, because two branches adding the same empty claim merge clean and the store stops answering the question it exists for
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-ID-6:
+    statement: No two corpora that one reader reads together can spell one identifier, or a finding names both corpora and both schemes
+    rationale: A namespace does not keep two corpora apart, because a scheme admits a string through its whole pattern and two namespaces that differ can still spell one identifier. A reader that holds both corpora, a tier that harvests them or a person in one repository, then meets one identifier with two records behind it, and each corpus's own check passes because each one is unique inside itself
+    class: cohesion
+    prevents: content.inconsistent
+    severity: high
+
+  OB-REL-2:
+    statement: Both ends of a relation instance are kinds that the relation permits
+    rationale: An edge between kinds a relation forbids is an assertion that the taxonomy never sanctioned, and every query over that relation inherits it
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-VOICE-1:
+    statement: Prose of a kind under a voice regime does not use the constructions that regime forbids
+    rationale: A specification that narrates change cannot be read for what holds now, and a reader who cannot tell today from last quarter reads every sentence twice
+    class: cohesion
+    prevents: content.inconsistent
+    severity: low
+
+  OB-LANG-1:
+    statement: Prose of a kind under a language regime obeys the controlled language and the variant it names
+    rationale: A rule that lives in a contributing guide is a rule that no check reads and that every new author learns by being corrected
+    class: cohesion
+    prevents: content.unclear
+    severity: low
+
+  OB-LANG-2:
+    statement: The source of a document under a language regime that fixes a source form is written in that form
+    rationale: A source form is invisible to a reader and loud in a diff, so a paragraph that one commit reflows hides the one word another commit changed
+    class: cohesion
+    prevents: content.unclear
+    severity: low
+
+  OB-LANG-3:
+    statement: Prose of a kind under a language regime does not write a term that regime retired
+    rationale: A retirement that lives in a commit message is inherited by nobody, so a branch written from an earlier commit reintroduces the term and the merge is clean
+    class: cohesion
+    prevents: content.inconsistent
+    severity: low
+
+  OB-SECT-1:
+    statement: Every section a kind requires is a heading of every document of that kind
+    rationale: A document that omits a section leaves unanswered the question its kind promised to answer, and a reader cannot tell that from an answer of none
+    class: cohesion
+    prevents: content.incomplete
+    severity: high
+
+  OB-SECT-2:
+    statement: A document carries no prompt that the scaffolder wrote for a person to replace
+    rationale: The scaffolder writes every required heading and a value in every facet, so a document that still holds its prompts passes every rule that reads for a missing heading or a missing value, and a reader gets a page that answers nothing
+    class: cohesion
+    prevents: content.incomplete
+    severity: medium
+
+  OB-LINK-1:
+    statement: A fragment of a prose link names a heading of the document that the link points at
+    rationale: A link that lands nowhere costs the reader the paragraph it was written to reach, and an anchor rots silently when the heading beside it is edited. The target is another document as often as it is the citing one, and a rename in the target touches no byte of the document that cited it
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-LINK-2:
+    statement: A prose link of a document resolves to a file of the repository
+    rationale: A document that moves takes every citation of it with it, and the author who moved it reads nothing about the nine documents that now point at a path with no file. The break is silent in a way an author cannot notice, because each dead citation sits in a document that was not edited
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-LINK-3:
+    statement: A prose link whose text is the identifier of a document reaches the document that carries that identifier
+    rationale: A link whose text names one decision and whose path reaches another resolves, so no path or heading rule reads it. The reader follows it, reads the wrong document, and has no signal that it is wrong
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-REL-3:
+    statement: A participation expectation is met inside the window the taxonomy declares
+    rationale: A document that nothing links to inside its window is work that reached nobody, and the corpus cannot tell that from work nobody needed
+    class: cohesion
+    prevents: process.maintenance
+    severity: low
+
+  OB-WARRANT-1:
+    statement: A warrant that moves from `asserted` to `accepted` is counted in the change that moved it
+    rationale: A script that stamps forty documents writes bytes identical to forty real acceptances, and the standing `asserted` population cannot separate them because a bulk stamp lowers it by exactly what forty reviews would. A count per change is the only reading that can, and a promotion nobody counted is a review nobody can find
+    class: cohesion
+    prevents: process.traceability
+    severity: medium
+
+  OB-WARRANT-2:
+    statement: "A document that claims `evidence_basis: evidenced` does not rest that claim on a document whose warrant is `asserted`"
+    rationale: Authoring and lifecycle (docs/spec/authoring-and-lifecycle.md) rules that a pointer to an `asserted` document does not support `evidenced`, because such a document is neither external nor auditable. A fabricated reason with a file name beside it reads from outside exactly like a reason somebody can check, and the corpus that carries it reports the same three honest states as a corpus where every pointer resolves to real evidence. The claim is at one end of the pointer and the reading that would support it is at the other, so no document-grained reading can see the pair at all
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-LIFE-1:
+    statement: A document moves between states only along an edge the lifecycle regime of its kind declares
+    rationale: One state value cannot say how it was reached, so a corpus run sees a document that skipped every state between where it was and where it is as one that walked there. A machine that admits every movement is a vocabulary with an arrow drawn on it, and the states that a taxonomy went to the trouble of ordering then order nothing
+    class: cohesion
+    prevents: process.traceability
+    severity: medium
+
+  OB-LIFE-2:
+    statement: A document stands only at a state that the lifecycle regime of its kind names
+    rationale: A state vocabulary is one list for a whole taxonomy, so a value that means something for one kind is spelled the same on every other. A document set to a state its kind has no use for reads to a person as a claim about that document and to every rule as nothing at all, and a movement rule cannot see it because a document authored at the wrong state made no movement
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-LIFE-3:
+    statement: A live document does not depend on a terminal one through a relation whose family this taxonomy declares lifecycle-sensitive
+    rationale: A retired document is kept so that the record of what it said survives, not so that new work can rest on it. A live document that leans on one states a claim the corpus has withdrawn, and the reader who follows the link has no way to tell a citation of the record from a reliance on it. The relation whose declaration writes a state onto its target is exempt, because that edge is what put the target where it stands
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-LIFE-4:
+    statement: A document standing at a terminal state of a regime that declares `retain_terminal` is not deleted from the corpus
+    rationale: A terminal state is where a document is kept rather than where it stops mattering, and `retain_terminal` is the member that says so. A corpus that deletes the record loses the only account of what it once said, and every citation of it then resolves to nothing. No standing reading of the corpus can report the loss, because a document that left leaves no row to report about, so the change that removes it is the one moment the claim is checkable
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-LIFE-5:
+    statement: A live document does not depend on a document standing at the initial state, through any relation that does not write a state onto its target
+    rationale: A document at the initial state has not been promoted, and its declared guidance is that nothing may rely on it. A live document that points at one states a claim that rests on text an author is still arguing over, and the reader who follows the link cannot tell a settled source from a draft. Unlike a retired document, a draft leaves no record that a citation could be a citation of, so the obligation reads every relation and not the lifecycle-sensitive ones. The relation whose declaration writes a state onto its target is exempt, because that edge is a statement about the target and not a reliance on it
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-LIFE-6:
+    statement: An authored document stands at the state that an incoming relation declares with `on_target.set_state`
+    rationale: A relation that writes a state onto its target says what that target has become, and a supersession is the plain case. A superseded document that still reads `current` reads as current to every person and every rule, so a reader who meets it first follows guidance the corpus has already replaced. The successor edge already names the one correct state and the date it took effect, so the corpus carries the answer and only the target's own facet disagrees with it
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-REG-1:
+    statement: Every obligation this taxonomy declares carries exactly one disposition
+    rationale: An obligation that no control discharges and that states neither a gap nor an acceptance reads from outside like one that is met, and that silence is how an assurance model decays into a list of good intentions
+    class: cohesion
+    prevents: process.traceability
+    severity: high
+
+  OB-REG-2:
+    statement: Every control names a mechanism that the engine implements
+    rationale: A register that claims coverage it does not have is worse than no register, and a mistyped rule id claims exactly that
+    class: cohesion
+    prevents: process.traceability
+    severity: high
+
+  OB-MIG-1:
+    statement: A migration task past its expiry raises a finding that names it and its owner
+    rationale: The expiry is the anti-parking device, on the same terms as a waiver's, and a lapse that raises nothing lets a corpus years past its deadline read exactly like one that declared no debt at all
+    class: cohesion
+    prevents: process.traceability
+    severity: high
+
+  # 4.14.0 binds the thirteen rules that reached no obligation (HW-OBL-0170,
+  # #1492, and `relation.pair.invalid` from #1491). Each obligation below states the claim that one rule, or one small
+  # family of rules, already enforces, and each control that discharges it
+  # names one rule and one obligation, because a control that discharged two
+  # would leave its rule reaching several and naming none. The three pin rules
+  # share one obligation, because each reads a different pin for the one claim
+  # that a committed pin reads as what it pins. The two surface rules take one
+  # obligation each, because HW-DR-0077 rules on the programs an adopter runs
+  # and on the files an adopter is pointed at in two separate clauses, and a
+  # reader of a finding needs the clause that applies.
+
+  OB-FACET-3:
+    statement: A facet that a document declares carries a value
+    rationale: A key written with nothing after it passes the rule that reads for an absent key and the rule that reads a closed set, so the blank reaches a rendered index as the parser's null and every reader of the page sees a document with no name
+    class: cohesion
+    prevents: content.incomplete
+    severity: high
+
+  OB-FACET-4:
+    statement: A facet value that a document declares is of the type its declaration states
+    rationale: A date that no calendar has, or a mapping where the declaration says date, passes every rule that reads for an absent key, a closed set or a blank, and each rule that computes with the date then reads a date nobody wrote
+    class: cohesion
+    prevents: content.inconsistent
+    severity: high
+
+  OB-WARRANT-3:
+    statement: The warrant of a document carries one of the values of the closed set that authoring and lifecycle (docs/spec/authoring-and-lifecycle.md) declares
+    rationale: A misspelled warrant is a fifth state that no reader and no rule knows, and a reader that tests for one value alone serves the misspelling as a document somebody vouched for
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-WARRANT-4:
+    statement: A document that names who accepted it declares the warrant that an acceptance requires, and a document at that warrant names who accepted it
+    rationale: Each value of the warrant requires a different part of the provenance block. An acceptor beside the wrong warrant, or an acceptance with nobody named, is a claim of review that no reader can trace to a person
+    class: cohesion
+    prevents: process.traceability
+    severity: medium
+
+  OB-WARRANT-5:
+    statement: A document that stands at the initial state of its regime does not also declare that a person accepted it
+    rationale: The initial state says a document is not proposed as finished, and an accepted warrant says a person read it as finished. A reader who takes either value takes a claim the other contradicts, and a query that filters on the state hides a document somebody vouched for
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-WARRANT-6:
+    statement: The provenance block of a document holds only the members that authoring and lifecycle (docs/spec/authoring-and-lifecycle.md) states, each of the kind it states
+    rationale: Every rule that reads the block reads one member by its name. A misspelled member is read by none of them, so a block that names an acceptor under a misspelled warrant passes every check and serves as a document with no warrant
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-LIFE-8:
+    statement: A document that declares a relation which writes a state onto its target does not stay at its initial state while the target stands at another state
+    rationale: A source at its initial state retires nothing yet, so its target stays live and the fix writes nothing. An author who reads the edge as done leaves a replaced document current, and every reader who meets it follows guidance the corpus means to replace, while nothing tells the author that the replacement is still pending
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-LIFE-7:
+    statement: A generated document does not receive two different states from the relations that write a state onto it
+    rationale: A page can carry one state, so where two edges write two states the generator takes the first in a fixed order, and the page then states one of two answers with nothing that tells its author a second one was dropped
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-REL-8:
+    statement: A verification is observed again after the acceptance criterion it proves changes
+    rationale: A verification observed against a criterion that changed since proves the old criterion and not the one a reader finds today. HW-DR-0073 names that state suspect, and a verification that nobody marks suspect reads as a proof of text it never saw
+    class: cohesion
+    prevents: process.traceability
+    severity: medium
+
+  OB-REL-9:
+    statement: Two documents that a relation joins do not both meet the condition that the relation declares as invalid at both ends
+    rationale: The taxonomy model (docs/spec/taxonomy-model.md) declares two current decisions joined by `conflicts_with` an incoherent state. Where both stay current, a reader who meets either one acts on a ruling that the other contradicts, and nothing tells either author that the disagreement is still open
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-REL-10:
+    statement: A document whose prose names the identifier of another document declares a relation to it where the taxonomy offers one, unless the mention is an aside
+    rationale: A citation in prose is not an edge. When an obligation says it follows from a decision and declares no relation, the graph never learns that the obligation rests on the decision, so nothing that reads the graph sees the dependency, and nothing tells the author that the edge they meant was not written
+    class: cohesion
+    prevents: process.traceability
+    severity: low
+
+  OB-REL-11:
+    statement: No top-level front-matter key names a declared relation or inverse
+    rationale: The graph reads edges from the relations block alone. A relation written as a top-level key beside it declares no edge, and until a rule says so the author believes the edge is there while every reader of the graph sees none
+    class: cohesion
+    prevents: process.traceability
+    severity: medium
+
+  OB-REL-12:
+    statement: A change that adds a file inside the governed scope adds a governance edge that reaches it, and a change that removes the last governance edge onto a file inside the governed scope adds another
+    rationale: The governed scope is the part of the tree a corpus says its documents explain. A file added there with no edge is code that no document states the purpose of, and so is a file whose last edge a change drops. The share of governed files goes down one file at a time with no finding to say so. A figure that only a reader of the audit sees stops nothing
+    class: cohesion
+    prevents: process.traceability
+    severity: medium
+
+  OB-REL-13:
+    statement: A governed scope pattern matches at least one entry of the tree, or a finding names the pattern
+    rationale: A scope pattern that matches nothing is a claim about no file. Every count over the governed scope reads it as covered ground while it admits nothing, and `headwater taxonomy validate` already refuses it, so a strict check that passed it would let one taxonomy be refused and passed at once
+    class: cohesion
+    prevents: process.traceability
+    severity: medium
+
+  OB-REL-14:
+    statement: The back-link of a relation that declares an inverse carries each source-owned attribute with the value its source end writes, or a finding names the back-link
+    rationale: A source-owned attribute belongs to the document that writes the relation. The back-link exists so that a reader who arrives at the far end learns the edge, and a back-link that drops or changes the value tells that reader something its source does not say. On `overrides` the value is the scope of the ruling, and a loser that carries the wrong scope reads as overridden on a part that nobody ruled on
+    class: cohesion
+    prevents: process.traceability
+    severity: medium
+
+  OB-REL-15:
+    statement: A reading stamp on an edge vouches for the text of the document that declares it as that text stands, or a finding names the edge in the change that moved the text
+    rationale: A `verified_revision` stamp says that a person read the document against what the edge reaches. An edit to the body of the document does not state a re-reading, so it must not stamp the edge, and it does not remove the stamp either. The stamp then vouches for a reading of text that no longer stands, and the drift rule cannot see it, because the target did not move. The author of the edit is the one person who can re-read the document against its target, and the change is the one moment that author is present
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-REL-16:
+    statement: A file in a citation scope that cites a minted identifier is reached by an edge from the document of that identifier, or a finding names the pair
+    rationale: A comment that cites a verification says which document the file proves, and the edge from that document is what every graph reader follows. A citation that no edge records is a link the author typed once and the corpus never reads, so the graph misses evidence that the tree already states. The check reads the citation in the comment syntax of the file and proposes the edge, so the author reviews one proposal rather than types each link by hand
+    class: cohesion
+    prevents: process.traceability
+    severity: medium
+
+  OB-PIN-1:
+    statement: A pin that the corpus commits reads as the bytes it pins, or a finding names the pin
+    rationale: A digest pin, an imports snapshot and a harvested export each tell a reader what the corpus rests on. A pin that no longer reads as what it names, and that no anchor happens to cite, reaches nobody, so a corpus that rests on a moved or edited artifact reads the same as one that rests on the artifact it pinned
+    class: cohesion
+    prevents: process.traceability
+    severity: high
+
+  OB-HARV-1:
+    statement: A corpus that a harvests entry reads live resolves, and every identifier an edge takes from it is one its export carries, or a finding names the entry
+    rationale: A live entry has no committed bytes and no digest, so nothing in the tier records what the tier rests on. A sibling that does not resolve, a ring of entries that read each other, and an identifier that the sibling withholds each leave an edge that reads as bound while no reader of the sibling's export finds its target, and the tier's report says nothing about it
+    class: cohesion
+    prevents: process.traceability
+    severity: high
+
+  OB-LOCK-1:
+    statement: A lock that the corpus commits is what its sources resolve to, or a finding names the source that moved
+    rationale: Every check reads its declarations from the lock and never from the sources. An edit to an overlay, a vendored package file or the consumer declaration that nobody resolved changes no declaration a check sees, so the author reads a passing run over a taxonomy they have already changed, and the change they made reaches no document
+    class: cohesion
+    prevents: process.traceability
+    severity: high
+
+  OB-AGENT-1:
+    statement: An agent rule file that a projection withholds to fit its byte budget is named by a finding
+    rationale: The emitter withholds a rule file past `per_file` and prunes rules from the satellite end until the rest fit `aggregate`. A prune that nothing reported would leave a governed path that loads no pointer, and the author who declared the governs edge would not learn that an agent never reads it
+    class: cohesion
+    prevents: content.incomplete
+    severity: medium
+
+  OB-LANG-4:
+    statement: A path that a language regime lists outside the corpus root reads one file that no other regime lists
+    rationale: A listed path that reads nothing is a regime that governs nothing and reports nothing, so a mistyped or deleted entry turns off a language rule on front-door prose without a line that says so
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-SURF-1:
+    statement: A page for an adopter instructs only programs that the consumer surface declares
+    rationale: HW-DR-0077 rules that the consumer surface is a closed list of what an adopter must have installed. A page that tells an adopter to run a program the list does not name is a prerequisite the adopter meets only when the command fails
+    class: cohesion
+    prevents: content.inconsistent
+    severity: medium
+
+  OB-SURF-2:
+    statement: A page for an adopter does not instruct a file that only the repository that wrote the page holds
+    rationale: HW-DR-0077 rules that no page for an adopter instructs a file of this population. The adopter receives the page and not the file, so the instruction reads as a step and fails as one
+    class: cohesion
+    prevents: content.incomplete
+    severity: medium
+
+  OB-REG-3:
+    statement: The committed observation snapshot reads, and it names only controls that this taxonomy declares, each one once
+    rationale: The snapshot is what the register reads when it states that a control ran and when a verification was observed. A snapshot that does not read, or that names a control nobody declares, makes the register state an observation that no control made
+    class: cohesion
+    prevents: process.traceability
+    severity: high
+
+# A control names the mechanism that discharges an obligation. The engine reads
+# two mechanism prefixes. `check:` names the id of a rule, and that is the
+# binding a finding travels along: a rule reaches its obligation through the
+# control that names it. `phase:` names a phase of the engine itself, from the
+# closed set that `headwater_check::register` publishes.
+#
+# The second prefix is what OB-COV-1 and OB-COV-3 needed, and an earlier reading
+# of this file had both of them down as gaps. Neither is a gap. The census
+# classifies every file under the corpus root and writes an exception line for
+# each one it cannot, and every run prints what it saw, classified, checked and
+# skipped before it prints a finding. Both mechanisms run on every invocation.
+# What was missing was a way to name a mechanism that discharges an obligation
+# by doing the thing rather than by reporting a finding about it, and the gap
+# was in the mechanism vocabulary rather than in the disposition vocabulary.
+#
+# A phase carries no severity and produces no finding, so nothing binds to it in
+# the way a rule binds. What the register can state, and does, is that the
+# obligation is discharged and that this engine ran the phase.
+#
+# An entry of `.headwater/observations.yml` records a `commit`, and that field
+# is provenance. The engine checks the `commit` of a verification entry for
+# form only: it must read as a plausible commit reference. The engine never
+# checks that the commit is an ancestor of the tree it reads, and it does not
+# compare the `commit` of a control entry at all. The process of the adopter,
+# which is the job that writes the snapshot, keeps the field honest. A changed
+# criterion needs no history to find: the `criterion_digest` of a verification
+# entry is compared against the bytes of the criterion today. The owner ruled
+# this boundary on 2026-09-25, on #937: "The content digest already catches a
+# changed criterion, and a widening adds a new input to every check run."
+
+# A control's `posture` is `advisory` or `blocking`, and the resolver refuses
+# any other value. `headwater check --strict` fails on a live finding that is
+# an error, and on a live finding of any severity whose rule a `blocking`
+# control discharges. Severity stays the check's and posture the control's
+# (the check layer (docs/spec/check-layer.md)), so an adopter promotes a rule with one overlay line, such as
+# `override: {controls.CT-REL-6.posture: blocking}`, and changes no check. The
+# adoption block and a suppression still hold such a finding, because the gate
+# reads live findings only. The owner ruled on 2026-11-22, on #2015, that the
+# posture is the adopter's to configure.
+controls:
+
+  CT-COV-1:
+    mechanism: phase:census.classification
+    discharges: [OB-COV-1]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      produces_facts:
+        reasoning: The census produces the classification that every check rests on, and a wrong row makes every check over it return a correct verdict about a wrong corpus. The check layer (docs/spec/check-layer.md) holds it as a correctness root and its instrument is a fixture set
+
+  CT-COV-2:
+    mechanism: check:coverage.document_unchecked
+    discharges: [OB-COV-2]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+
+  CT-COV-3:
+    mechanism: phase:runner.coverage_report
+    discharges: [OB-COV-3]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      produces_facts:
+        reasoning: The coverage account is the denominator every other number in the report is read against, and a denominator has no false-positive rate. It is right or it is wrong, and the fixture tree is what says which
+
+  CT-COV-4:
+    mechanism: check:shelf.discriminator.unresolved
+    discharges: [OB-COV-1]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule reports only the three stops of kind resolution on a heterogeneous shelf that the taxonomy model (docs/spec/taxonomy-model.md) names as a finding, a missing discriminator, a value the shelf does not admit and a value that is not a scalar, and derives nothing else
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-COV-5:
+    mechanism: check:generated.marker.unclaimed
+    discharges: [OB-COV-2]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule reports a marked file only where no projection declaration of the taxonomy can write its path, which the declarations decide without rendering anything, and it reports nothing at a path a declaration names and declined on one run
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-REG-1:
+    mechanism: check:obligation.disposition.not_one
+    discharges: [OB-REG-1]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+
+  CT-REG-2:
+    mechanism: check:control.mechanism.unimplemented
+    discharges: [OB-REG-2]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+
+  CT-REL-1:
+    mechanism: check:relation.reciprocity.missing
+    discharges: [OB-REL-1]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+
+  CT-PLACE-1:
+    mechanism: check:shelf.placement_is_primary
+    discharges: [OB-PLACE-1]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+
+  CT-PLACE-2:
+    mechanism: check:shelf.bound_facet.disagrees
+    discharges: [OB-PLACE-2]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule compares one front-matter value with the one path segment the shelf strictly binds, on the shelf that kind resolution chose for the path, so a finding is a document whose folder and stated value differ
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-FACET-1:
+    mechanism: check:facet.required.missing
+    discharges: [OB-FACET-1]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+
+  CT-FACET-2:
+    mechanism: check:facet.value.not_permitted
+    discharges: [OB-FACET-2]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+
+  CT-ID-1:
+    mechanism: check:identifier.pattern.not_met
+    discharges: [OB-ID-1]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+
+  CT-REL-4:
+    mechanism: check:relation.target.unresolved
+    discharges: [OB-REL-4]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule reports what the graph build already resolved rather than deriving a second answer of its own
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-REL-5:
+    mechanism: check:relation.declaration.unusable
+    discharges: [OB-REL-5]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule reports what the graph build already threw away rather than reading the block a second time
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-REL-6:
+    mechanism: check:relation.target.suspect
+    discharges: [OB-REL-6]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule compares two values the corpus already holds and reports nothing where either one is absent
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-REL-7:
+    mechanism: check:relation.target.is_source
+    discharges: [OB-REL-7]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule compares two paths the graph build already resolved rather than deriving a second answer of its own
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-ID-2:
+    mechanism: check:identifier.unusable
+    discharges: [OB-ID-2]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule reports what the identifier index already refused rather than deriving a second answer
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-ID-3:
+    mechanism: check:identifier.claimed_twice
+    discharges: [OB-ID-3]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule reports the collision the identifier index already found rather than comparing identifiers a second time
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-ID-4:
+    mechanism: check:identifier.claim.missing
+    discharges: [OB-ID-4]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule compares the identifiers the corpus declares against the files of the store and reports neither where the two agree
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-ID-5:
+    mechanism: check:identifier.claim.stale
+    discharges: [OB-ID-5]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive. The rule reads a claim whose path the corpus no longer holds, and it counts the typed documents of a kind that mints under the claim's scheme and hold the identifier. With none, the document was deleted and keeps its claim, and the rule reports nothing. With exactly one, the claim names a path that is not the path of its one holding document, which follows a rename or a claim edited by hand, and the rule reports one warning that names both paths. With two or more, the rule reports nothing and identifier.claimed_twice reports the pair. The one false positive left is a document that takes the identifier of a deleted document by hand, which the never-reuse rule of authoring and lifecycle (docs/spec/authoring-and-lifecycle.md) forbids
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-ID-6:
+    mechanism: check:corpus.identifier.clash
+    discharges: [OB-ID-6]
+    trigger: pull_request
+    posture: blocking
+    acts: detective
+    promotion:
+      final_posture:
+        reasoning: The rule asks the comparison that `taxonomy validate` asks of two schemes inside one taxonomy, over the schemes of two corpora of one repository and over the schemes a pinned export states. It reads declarations and no document, so the finding is true whenever it is raised and an advisory period would measure a false-positive rate that the construction fixes at zero. The remedy is mechanical and total, because a changed namespace or pattern, a skip entry or a dated exception ends the finding, and the owner ruled the clash an error
+
+  CT-ID-7:
+    mechanism: check:corpus.search.unread
+    discharges: [OB-ID-6]
+    trigger: pull_request
+    posture: blocking
+    acts: detective
+    promotion:
+      final_posture:
+        reasoning: The rule reports a lock, a declaration with no lock or a repository file that the search found and could not read, and it derives no second answer, so an advisory period would measure a false-positive rate that the construction fixes at zero. The remedy is mechanical and total, because resolving the corpus, listing its path under `skip:` or correcting the file restores the comparison, and a comparison that did not run is never reported as a pass
+
+  CT-ID-8:
+    mechanism: check:harvest.pin.schemes_unstated
+    discharges: [OB-ID-6]
+    trigger: pull_request
+    posture: blocking
+    acts: detective
+    promotion:
+      final_posture:
+        reasoning: The rule reports a pinned export that read and that states no identifier schemes, which is a fact of the file, so an advisory period would measure a false-positive rate that the construction fixes at zero. The remedy is mechanical and total, because an export of the source from an engine that writes export version 1.4 states the schemes. The owner ruled it an error on 2026-12-04, because a pin that nothing compared is a clash check that did not run
+
+  CT-REL-2:
+    mechanism: check:relation.endpoint.not_permitted
+    discharges: [OB-REL-2]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+
+  CT-REL-3:
+    mechanism: check:relation.participation.overdue
+    discharges: [OB-REL-3]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+
+  CT-VOICE-1:
+    mechanism: check:voice.forbidden_construction
+    discharges: [OB-VOICE-1]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      permanently_advisory:
+        reasoning: Authoring and lifecycle (docs/spec/authoring-and-lifecycle.md) rules that posture per voice category comes from fixability and never from precision, and that a category whose remediation is a rewrite stays advisory whatever its false-positive rate. To block on it makes a judgment about meaning into a gate, and the author who meets it at a red build reaches for the escape hatch
+
+  CT-WARRANT-1:
+    mechanism: check:warrant.promoted
+    discharges: [OB-WARRANT-1]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      permanently_advisory:
+        reasoning: Authoring and lifecycle (docs/spec/authoring-and-lifecycle.md) rules the posture directly. "Forty in one change is a finding about the review rather than about the documents. The posture is advisory permanently, for the reason that the shift ratio is advisory permanently. A threshold teaches people to promote in smaller batches, and nothing declares one." A promotion is a legitimate act, so the rule reports a count and never a defect, and there is nothing for a gate to block on until a taxonomy states how many is too many
+
+  CT-WARRANT-2:
+    mechanism: check:warrant.evidence.unsupported
+    discharges: [OB-WARRANT-2]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      permanently_advisory:
+        reasoning: The reading CT-LIFE-3 takes, over two declared values instead of two declared states. The rule sees the pair and cannot say what to do about it. An evidenced claim resting on an unread document is repaired by pointing at an artifact somebody can audit, by a person reading the target and setting its warrant, or by the author writing `reconstructed` and saying what the account was reconstructed from. There is no fourth answer and the engine cannot pick among the three, so a posture that stopped a merge would stop it on a question only an author can settle
+
+  CT-LIFE-1:
+    mechanism: check:lifecycle.transition.not_permitted
+    discharges: [OB-LIFE-1]
+    trigger: pull_request
+    posture: blocking
+    acts: detective
+    promotion:
+      final_posture:
+        reasoning: The promotion path collects evidence about a rule that can be wrong about the text it reads, and this one reads two declared values and one declared edge. A movement it refuses is refused by the taxonomy that the corpus itself resolved, so an advisory period would measure a false-positive rate that the construction fixes at zero, and it would collect that reading while illegal movements landed. Authoring and lifecycle (docs/spec/authoring-and-lifecycle.md) states the posture in one sentence, which is that the engine rejects a transition that is not in the declared machine when it lands
+
+  CT-LIFE-2:
+    mechanism: check:lifecycle.state.not_admitted
+    discharges: [OB-LIFE-2]
+    trigger: pull_request
+    posture: blocking
+    acts: detective
+    promotion:
+      final_posture:
+        reasoning: The same reading CT-LIFE-1 takes, and the input is narrower still. This rule reads one declared value against one declared state set, both of which the corpus itself resolved, so an advisory period would measure a false-positive rate that the construction fixes at zero. What it cannot decide is which admitted state the document belongs in, and that is why the finding carries no patch rather than why it should not block
+
+  CT-LIFE-3:
+    mechanism: check:lifecycle.dependency.on_terminal
+    discharges: [OB-LIFE-3]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      permanently_advisory:
+        reasoning: The two rules above it read declared values and refuse what the declaration refuses, and this one reads the same values and cannot say what to do about them. A live document resting on a retired one is repaired by pointing at the successor, by retiring the citing document, or by a judgment that the citation stands as a citation of the record. There is no fourth answer and the engine cannot pick among the three, so a posture that stopped a merge would stop it on a question only an author can settle
+
+  CT-LIFE-4:
+    mechanism: check:lifecycle.deletion.not_permitted
+    discharges: [OB-LIFE-4]
+    trigger: pull_request
+    posture: blocking
+    acts: detective
+    promotion:
+      final_posture:
+        reasoning: The reading CT-LIFE-1 takes, and the remedy is narrower still. The rule reads one declared member, one declared state and one declared machine, all of which the corpus itself resolved, so an advisory period would measure a false-positive rate that the construction fixes at zero. What it refuses is repaired by putting the file back, which is mechanical and total, so there is no judgment for an author to make and nothing for a posture to soften. A corpus that means to delete the record declares that member false on that regime, which is the escape this rule reads rather than one it overrides
+
+  CT-LIFE-5:
+    mechanism: check:lifecycle.dependency.on_initial
+    discharges: [OB-LIFE-5]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      permanently_advisory:
+        reasoning: The reading CT-LIFE-3 takes, at the other end of the lifecycle. A live document resting on a draft is repaired by promoting the target once it is settled, by pointing the source at a document that stands, or by moving the source back to draft until the target is settled. There is no fourth answer and the engine cannot pick among the three, so a posture that stopped a merge would stop it on a question only an author can settle
+
+  CT-LIFE-6:
+    mechanism: check:lifecycle.state.not_set_by_edge
+    discharges: [OB-LIFE-6]
+    trigger: pull_request
+    posture: blocking
+    acts: detective
+    promotion:
+      final_posture:
+        reasoning: The reading CT-LIFE-2 takes, over one declared edge instead of one declared state set. The rule reads the state the relation declares and the state the target stands at, and the corpus itself resolved both, so an advisory period would measure a false-positive rate that the construction fixes at zero. Where the target is live the remedy is mechanical and total, because the fix writes the declared state and the source's own state-entry date together, so there is no judgment for an author to make. The one case that needs a judgment is a target already terminal at another state, because which terminal state it ends at is the author's call. The rule reports that case as a warning with no patch. A blocking posture stops a strict run on a live finding at any severity, so that warning stops one too. An adopter who wants the terminal case to pass parks it in the adoption block, or overrides this control to advisory in its overlay
+
+  CT-LANG-1:
+    mechanism: check:language.controlled.not_met
+    discharges: [OB-LANG-1]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      permanently_advisory:
+        reasoning: The same rule the assurance model (docs/spec/assurance-model.md) states in general. A sentence past the word limit is shortened by deciding which clause carries the meaning, and no mechanical rewrite makes that decision
+
+  CT-LANG-2:
+    mechanism: check:language.source_form.not_met
+    discharges: [OB-LANG-2]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the parser reports the break rather than a rule inferring it from a line count
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-LANG-3:
+    mechanism: check:language.retired_term.used
+    discharges: [OB-LANG-3]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive on an entry that names a replacement, which is the half that is a substitution
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-SECT-1:
+    mechanism: check:section.required.missing
+    discharges: [OB-SECT-1]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+
+  CT-SECT-2:
+    mechanism: check:scaffold.placeholder.unwritten
+    discharges: [OB-SECT-2]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule matches the exact text of the three prompts that the scaffolder writes, in the places it writes them, and reads no quotation of a prompt
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-LINK-1:
+    mechanism: check:link.fragment.unresolved
+    discharges: [OB-LINK-1]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+
+  CT-LINK-2:
+    mechanism: check:link.path.unresolved
+    discharges: [OB-LINK-2]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+
+  CT-LINK-3:
+    mechanism: check:link.identifier.mismatch
+    discharges: [OB-LINK-3]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+
+  CT-MIG-1:
+    mechanism: check:adoption.task.expired
+    discharges: [OB-MIG-1]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule reports a date comparison between a task's own declared `until` and the injected clock, deriving nothing else
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-FACET-3:
+    mechanism: check:facet.value.blank
+    discharges: [OB-FACET-3]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule reads the core schema's own null resolver and an empty scalar rather than deciding what blank means
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-FACET-4:
+    mechanism: check:facet.value.not_of_type
+    discharges: [OB-FACET-4]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule applies the one type predicate that the meta-schema applies to a taxonomy value, and reads the proleptic Gregorian calendar for a date rather than a digit pattern
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-WARRANT-3:
+    mechanism: check:warrant.value.not_permitted
+    discharges: [OB-WARRANT-3]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule compares one declared value against the four values the engine carries and reports nothing where the value is absent
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-WARRANT-4:
+    mechanism: check:warrant.acceptance.unpaired
+    discharges: [OB-WARRANT-4]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule reads two members of one provenance block and the pairing that authoring and lifecycle (docs/spec/authoring-and-lifecycle.md) states between them
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-WARRANT-5:
+    mechanism: check:warrant.acceptance.at_initial
+    discharges: [OB-WARRANT-5]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      permanently_advisory:
+        reasoning: The remedy has two directions. Either the document is finished and its state should be the one it will hold once it merges, or nobody accepted it and the warrant should be asserted. The engine cannot tell which half is wrong, so a posture that stopped a merge would stop it on a question only an author can settle
+
+  CT-WARRANT-6:
+    mechanism: check:provenance.shape.invalid
+    discharges: [OB-WARRANT-6]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule compares the member names of one provenance block against the seven the engine carries, and the kind of each value against the kind the engine states for it
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-LIFE-7:
+    mechanism: check:lifecycle.state.set_twice
+    discharges: [OB-LIFE-7]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      permanently_advisory:
+        reasoning: The reading CT-LIFE-3 takes. The rule sees two edges that write two states and cannot say which one the page should carry. The remedy is to remove one edge, to change the state one relation declares, or to accept the state the generator chose, and only the author can pick among the three, so a posture that stopped a merge would stop it on a question the engine cannot settle
+
+  CT-LIFE-8:
+    mechanism: check:lifecycle.state.set_after_initial
+    discharges: [OB-LIFE-8]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      permanently_advisory:
+        reasoning: The reading CT-LIFE-3 takes. A draft that replaces another may be a draft on purpose, because the replacement is still argued over, or it may be settled and left at the wrong state. Only its author can say which, so the remedy is either to set the state the rule names or to leave the draft as it is, and a posture that stopped a merge would stop it on a question only an author can settle
+
+  CT-REL-8:
+    mechanism: check:relation.target.verification.suspect
+    discharges: [OB-REL-8]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      permanently_advisory:
+        reasoning: The remedy is to run the verification again and commit the new observation, which is an act of the process that writes the snapshot and not an edit the engine can derive. A criterion changes in the same change that states it, before anybody can observe it again, so a posture that stopped a merge would stop every change to a criterion
+
+  CT-REL-9:
+    mechanism: check:relation.pair.invalid
+    discharges: [OB-REL-9]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      permanently_advisory:
+        reasoning: Q18 rules that a person settles a live disagreement with a decision that overrides or supersedes one side, and which side loses is a judgment the engine cannot derive. The finding carries no patch, so a posture that stopped a merge would stop it on a question only the authors can settle
+
+  CT-REL-10:
+    mechanism: check:relation.mention.undeclared
+    discharges: [OB-REL-10]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      permanently_advisory:
+        reasoning: Whether a mention in prose is a dependency, and which of the offered relations it is, is a judgment only the author can make. A mention can be a plain aside, and the finding carries no patch, so a posture that stopped a merge would stop it on a question only the author can settle
+
+  CT-REL-11:
+    mechanism: check:relation.key.outside_block
+    discharges: [OB-REL-11]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule reads the declared relation and inverse names and passes a name that a facet shares, so a finding is a key the graph read no edge from
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-REL-12:
+    mechanism: check:relation.scope.ungoverned
+    discharges: [OB-REL-12]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule reads only the paths a change adds and the in-scope files that a governance entry of a prior version the change carries reached, and asks the reach test that taxonomy audit counts with, so a finding is a file that the change made ungoverned by the audit's count
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-REL-13:
+    mechanism: check:relation.scope.unmatched
+    discharges: [OB-REL-13]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule reports the refusal `taxonomy validate` makes, through the one function both verbs call, so a finding is a pattern the validator refuses too
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-REL-14:
+    mechanism: check:relation.attribute.diverged
+    discharges: [OB-REL-14]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule compares the value on the back-link with the value its source end writes for an attribute the relation declares source-owned, so a finding is a back-link that states a value its source does not
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-REL-15:
+    mechanism: check:relation.source.body_changed
+    discharges: [OB-REL-15]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule compares two digests of the body that the change already holds, after white space is taken out and with the front matter excluded, and stays silent on every statement of a re-reading that the change can make
+        sample: every finding of one run over an adopting corpus under `--change`, adjudicated once
+
+  CT-REL-16:
+    mechanism: check:relation.citation.undeclared
+    discharges: [OB-REL-16]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule reports only a minted identifier that a comment of a file in the declared scope cites, read in the comment syntax of the file, where no edge from its document names the file
+        sample: every finding of one run over an adopting corpus that declares a citation scope, adjudicated once
+
+  CT-PIN-1:
+    mechanism: check:taxonomy.pin.diverged
+    discharges: [OB-PIN-1]
+    trigger: pull_request
+    posture: blocking
+    acts: detective
+    promotion:
+      final_posture:
+        reasoning: The rule makes the comparison that `headwater taxonomy vendor` makes when it installs an artifact, through the one copy of that comparison, so an advisory period would measure a false-positive rate that the construction fixes at zero. The remedy is mechanical and total, because vendoring the pinned artifact again, or moving the pin to the bytes the corpus means, restores the agreement, and the finding already stops a strict run
+
+  CT-PIN-2:
+    mechanism: check:import.pin.unread
+    discharges: [OB-PIN-1]
+    trigger: pull_request
+    posture: blocking
+    acts: detective
+    promotion:
+      final_posture:
+        reasoning: The reading CT-PIN-1 takes, over an imports snapshot. The rule reports what the import reader already failed to read, and derives no second answer, so an advisory period would measure a false-positive rate that the construction fixes at zero. The remedy is mechanical and total, because committing the snapshot at the path and digest the declaration names restores the pin, and the finding already stops a strict run
+
+  CT-PIN-3:
+    mechanism: check:harvest.pin.unread
+    discharges: [OB-PIN-1]
+    trigger: pull_request
+    posture: blocking
+    acts: detective
+    promotion:
+      final_posture:
+        reasoning: The reading CT-PIN-2 takes, over a pinned corpus export. The rule reports what the harvest reader already failed to read, so an advisory period would measure a false-positive rate that the construction fixes at zero. The remedy is mechanical and total, because committing the export at the path and digest the declaration names restores the pin, and the finding already stops a strict run
+
+  CT-HARV-1:
+    mechanism: check:harvest.live.unread
+    discharges: [OB-HARV-1]
+    trigger: pull_request
+    posture: blocking
+    acts: detective
+    promotion:
+      final_posture:
+        reasoning: The reading CT-PIN-3 takes, over a corpus that is read live. The rule reports what the load of the sibling already failed to read, and derives no second answer, so an advisory period would measure a false-positive rate that the construction fixes at zero. The remedy is mechanical and total, because resolving the sibling, or correcting the `corpus` or `export` the entry names, restores the reading, and the finding already stops a strict run
+
+  CT-HARV-2:
+    mechanism: check:harvest.live.cycle
+    discharges: [OB-HARV-1]
+    trigger: pull_request
+    posture: blocking
+    acts: detective
+    promotion:
+      final_posture:
+        reasoning: The rule reports a ring that the declarations state, and it reads no document to find it, so the finding is true whenever it is raised and an advisory period would measure a false-positive rate that the construction fixes at zero. The remedy is mechanical and total, because removing one live entry of the ring, or pinning it to a committed export, ends the ring, and the finding already stops a strict run
+
+  CT-HARV-3:
+    mechanism: check:harvest.live.outside_export
+    discharges: [OB-HARV-1]
+    trigger: pull_request
+    posture: blocking
+    acts: detective
+    promotion:
+      final_posture:
+        reasoning: The rule compares each identifier an edge takes from a live entry with the documents that the named export carries, through the one emitter that writes a committed export, so an advisory period would measure a false-positive rate that the construction fixes at zero. The remedy is mechanical and total, because the edge names an identifier the export carries, or the sibling's export profile admits the document, and the finding already stops a strict run
+
+  CT-LOCK-1:
+    mechanism: check:taxonomy.lock.stale
+    discharges: [OB-LOCK-1]
+    trigger: pull_request
+    posture: blocking
+    acts: detective
+    promotion:
+      final_posture:
+        reasoning: The rule makes the comparison that `headwater taxonomy resolve --check` makes on its cheap half, over the digests the lock already records and the source order the resolver already computes, so an advisory period would measure a false-positive rate that the construction fixes at zero. The remedy is mechanical and total, because running `headwater taxonomy resolve` writes the lock from the sources as they are, and the finding already stops a strict run
+
+  CT-AGENT-1:
+    mechanism: check:projection.budget.exceeded
+    discharges: [OB-AGENT-1]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      permanently_advisory:
+        reasoning: The remedy is a shorter summary in a source document, a narrower projection or a larger budget, and only the author knows which one is right. The prune already keeps every written rule file inside the budget, so the finding reports a withheld rule and never a file an agent loads past the budget. To block on it would make a choice of wording into a gate
+
+  CT-LANG-4:
+    mechanism: check:language.outside_root.refused
+    discharges: [OB-LANG-4]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule reports what the census already found when it read each listed path rather than reading the tree a second time
+        sample: every finding of one run over the adopting corpus, adjudicated once
+
+  CT-SURF-1:
+    mechanism: check:surface.command.undeclared
+    discharges: [OB-SURF-1]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      permanently_advisory:
+        reasoning: The remedy is to declare the program on the consumer surface or to rewrite the page so that it does not instruct the program. Which one is right is a judgment about what an adopter must have installed, and the engine cannot make it, so a posture that stopped a merge would stop it on a question only an author can settle
+
+  CT-SURF-2:
+    mechanism: check:surface.local_path.instructed
+    discharges: [OB-SURF-2]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      permanently_advisory:
+        reasoning: The reading CT-SURF-1 takes. HW-DR-0077 lets a page cite such a file in a passage that says it is how this repository does a thing, so the remedy is a rewrite of the passage or a change to what the surface declares, and the engine cannot pick between the two
+
+  CT-REG-3:
+    mechanism: check:control.observation.invalid
+    discharges: [OB-REG-3]
+    trigger: pull_request
+    posture: advisory
+    acts: detective
+    promotion:
+      criteria:
+        window: one release of the taxonomy over an adopting corpus
+        threshold: no false positive, because the rule reports what the snapshot reader refused and compares the controls it names against the controls this taxonomy declares
+        sample: every finding of one run over the adopting corpus, adjudicated once

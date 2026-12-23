@@ -1,0 +1,37 @@
+# The consumer declaration, written by `headwater init`. It says two things,
+# and they are different questions: what schema this repository takes, and what
+# tree it walks.
+#
+# `headwater taxonomy resolve` reads this and writes .headwater/taxonomy.lock. Everything after that
+# reads the lock and never these sources.
+
+taxonomy:
+  package: headwater/standard
+  # INTERVIEW: no package of this name is under `.headwater/packages/`. Two routes
+  # reach a lock, and each one needs a different field below.
+  # Copy a package directory into `.headwater/packages/`, and pin `version` at
+  # the version that package declares. Or run
+  # `headwater taxonomy vendor <dir-or-location>` on a published artifact,
+  # unpacked or at the `https://` location of its zip: that verb reads `digest`
+  # and refuses until it holds the digest the publisher printed, and
+  # `headwater taxonomy resolve` reads `version` after it, so the vendor route
+  # needs the digest first and the version as well.
+  digest: sha256:131b2d0571deffac3e7b92fbfe8aa8759a049d868c5cd487696282405d821e56
+  version: 5.10.1
+# A bundle is an optional part of the package, and a selection is add-only.
+  # INTERVIEW: which traditions does this corpus already follow?
+  bundles: []
+  overlay: .headwater/overlay.yml
+
+# The engine this corpus asks for, in the range syntax of `requires_engine`.
+# A check by an engine outside it says so, and `check --strict` fails.
+engine: ">=0.9 <0.10"
+
+corpus:
+  # Proposed from this tree: the directory holding the most Markdown.
+  root: docs
+  # An exclusion states a reason. A pattern with none is a silent pass with a
+  # configuration file in front of it, so the reason is not optional.
+  # exclude:
+  #   - path: docs/vendor/**
+  #     reason: vendored copies of documents another team owns

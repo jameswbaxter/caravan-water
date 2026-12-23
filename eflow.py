@@ -2,7 +2,7 @@
 """Minimal client for the Topargee H2F-BT / eFlow Bluetooth water meter.
 
 Protocol reverse engineered from the eFlow Android app (src.filter.eFlow
-v2.3.36). See PROTOCOL.md for details.
+v2.3.36). See docs/specifications/eflow-ble-protocol.md for details.
 
 Usage:
   eflow.py scan                   list nearby eFlow meters

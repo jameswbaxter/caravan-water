@@ -1,0 +1,82 @@
+# The adopter overlay, written by `headwater init`. It is an overlay and never a
+# resolved taxonomy, so nothing here can weaken the package it sits on: a
+# bundle selection is add-only, and an add-only overlay carries no operation
+# that removes a base rule.
+#
+# Every block below is a question this engine cannot answer from a tree. It is
+# prose about what this corpus is for, and a corpus does not state it.
+#
+# INTERVIEW 1 --- what does each purpose answer?
+#
+# A task is matched against declared purposes before it is matched against any
+# text, and it is matched on the `answers` phrases first. Two purposes whose
+# phrases share every term separate nothing, and every task then matches both
+# equally. Read `headwater/standard`'s purposes, and add the phrases a person here would
+# actually type.
+#
+#   add:
+#     purposes.rationale.answers: ["why is it this way", "what was rejected"]
+#
+# INTERVIEW 2 --- what identifies a document, and what does the prefix mean?
+#
+# A relation names its target by identifier. A corpus whose documents carry none
+# has no edges, and no check about an edge can say anything about it.
+#
+# A package leaves each scheme's namespace to the corpus, and the top-level
+# `namespace` line below answers it once: every scheme that states none takes
+# it, in `headwater/standard` and in any bundle selected later. A scheme can still
+# state its own at `identifier_schemes.<scheme>.namespace`. `headwater/standard`
+# gives `decision` the scheme `decision_id`, so the kind below is an
+# `override`, because `add` over a value the package already states is
+# refused. Replace ACME with the prefix this corpus uses.
+#
+#   namespace: ACME
+#   add:
+#     identifier_schemes.doc_id: {pattern: "{namespace}-DOC-{slug}", allocation: minted-once}
+#   override:
+#     kinds.decision.identifier: {scheme: doc_id}
+#
+# INTERVIEW 3 --- what does this corpus already write?
+#
+# Run `headwater infer` once this file resolves. It reports the files that
+# classify as nothing, which is the half a payload cannot carry, and the
+# documents that state no summary, which nothing will route to.
+
+namespace: CW
+add:
+  purposes.procedure:
+    intent: "state the steps a reader follows, and the state each step reaches"
+    answers:
+      - "how do I build"
+      - "how do I install the app"
+      - "how do I pair the meter"
+      - "what are the steps"
+
+  identifier_schemes.how_to_id:
+    pattern: "{namespace}-HOW-{slug}"
+    allocation: minted-once
+
+  identifier_schemes.spec_id:
+    pattern: "{namespace}-SPEC-{slug}"
+    allocation: minted-once
+
+  # A how-to gives the steps of one task on this project: build, install, pair, read.
+  kinds.how_to:
+    is_a: governed_document
+    purpose: procedure
+    write_when: a reader needs the steps of one task on this project, and no page gives them
+    voice: declarative
+    lifecycle: standard
+    identifier: {scheme: how_to_id}
+    facets:
+      require: [title]
+    sections:
+      require: [Before you start, Steps, How to know it worked]
+
+  shelves.how_to:
+    title: How-to guides
+    path: docs/how-to/**
+    homogeneous: true
+    kind: how_to
+
+  kinds.specification.identifier: {scheme: spec_id}

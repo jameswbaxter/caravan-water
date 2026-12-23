@@ -3,7 +3,7 @@ package caravan.water.meter
 import java.util.UUID
 
 /**
- * The eFlow / Topargee H2F-BT wire protocol. See PROTOCOL.md in the repo root.
+ * The eFlow / Topargee H2F-BT wire protocol. See docs/specifications/eflow-ble-protocol.md.
  * Pure functions only, so it is unit-testable off-device.
  */
 object Eflow {

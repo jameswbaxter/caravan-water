@@ -1,0 +1,34 @@
+{
+  "headwater:generated": "corpus_descriptor. `headwater generate` writes this file, and `headwater generate --check` holds it. Edit the corpus, not this file.",
+  "descriptor_version": "1.2",
+  "emitter_set": 1,
+  "corpora": [
+    {
+      "root": "docs",
+      "excluded": [],
+      "taxonomy": {
+        "package": "headwater/standard",
+        "version": "5.10.1",
+        "lock": "sha256:0578fc687485e963fbd912a378338f015a941d38c5c874bf1fbcce71dbd1e792"
+      },
+      "entry_points": [
+        {
+          "shelf": "decisions",
+          "path": "docs/decisions/0001-refresh-hourly-and-when-the-meter-comes-in-range.md",
+          "id": "CW-DR-0001"
+        },
+        {
+          "shelf": "specifications",
+          "path": "docs/specifications/caravan-water-app.md",
+          "id": "CW-SPEC-caravan-water-app"
+        },
+        {
+          "shelf": "how_to",
+          "path": "docs/how-to/build-and-install-the-app.md",
+          "id": "CW-HOW-build-and-install-the-app"
+        }
+      ],
+      "exports": []
+    }
+  ]
+}
