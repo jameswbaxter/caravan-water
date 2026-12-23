@@ -37,6 +37,7 @@ object MeterRepository {
         Widgets.updateAll(app)
         try {
             val reading = op(MeterClient(app), address)
+            LowWaterAlert.check(app, reading)
             MeterStore.update(app) {
                 it.copy(reading = reading, readAt = System.currentTimeMillis(), error = null, busy = Busy.NONE)
             }

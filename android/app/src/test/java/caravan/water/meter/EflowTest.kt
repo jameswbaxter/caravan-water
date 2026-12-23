@@ -43,6 +43,8 @@ class EflowTest {
         assertFalse(r.isLow)
         assertEquals("Good", r.battery)
         assertTrue(Reading(200, 160, 400, true).isLow)
+        assertTrue(Reading(200, 150, 400, true).isLow)   // exactly 25%: 50 L of 200
+        assertFalse(Reading(200, 149, 400, true).isLow)  // 51 L
         assertEquals(0L, Reading(200, 250, 400, true).remaining)
     }
 
@@ -50,5 +52,12 @@ class EflowTest {
         assertTrue(Eflow.isLitres(0x5F6))
         assertFalse(Eflow.isLitres(0x1718))
         assertFalse(Eflow.isLitres(0xB16))
+    }
+
+    @Test fun lowWaterAlertFiresOnceAndRearms() {
+        assertEquals(LowWaterAlert.Action.NOTIFY, LowWaterAlert.decide(isLow = true, alreadyNotified = false))
+        assertEquals(LowWaterAlert.Action.NONE, LowWaterAlert.decide(isLow = true, alreadyNotified = true))
+        assertEquals(LowWaterAlert.Action.REARM, LowWaterAlert.decide(isLow = false, alreadyNotified = true))
+        assertEquals(LowWaterAlert.Action.NONE, LowWaterAlert.decide(isLow = false, alreadyNotified = false))
     }
 }

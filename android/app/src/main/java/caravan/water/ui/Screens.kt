@@ -191,7 +191,7 @@ fun MainScreen(
 
         if (low) {
             Text(
-                "Under 25% left. Time to find water.",
+                "25% or less left. Time to find water.",
                 fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Palette.LowInk,
                 modifier = Modifier
                     .padding(start = 16.dp, end = 16.dp, top = 12.dp)

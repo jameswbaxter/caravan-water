@@ -83,7 +83,8 @@ data class Reading(
     val percent: Int
         get() = if (consumptionOnly || capacity <= 0) 0 else Math.round(100.0 * remaining / capacity).toInt()
 
-    val isLow: Boolean get() = !consumptionOnly && percent < LOW_PERCENT
+    /** True at or below 25% of the tank (50 L of 200 counts as low). */
+    val isLow: Boolean get() = !consumptionOnly && capacity > 0 && remaining * 100 <= capacity * LOW_PERCENT
 
     /** Thresholds from the official app: >=500 good, >=445 ok, else low. */
     val battery: String

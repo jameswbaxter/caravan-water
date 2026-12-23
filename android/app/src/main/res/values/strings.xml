@@ -3,6 +3,7 @@
     <string name="app_name">Caravan Water</string>
     <string name="widget_small">Water left, with reset</string>
     <string name="widget_square">Water left and level</string>
+    <string name="widget_strip">Water left and last update</string>
     <string name="widget_wide">Tank, usage and refill</string>
     <string name="reset_desc">Tank refilled: reset water</string>
 </resources>

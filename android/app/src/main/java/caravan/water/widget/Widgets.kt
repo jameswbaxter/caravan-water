@@ -32,6 +32,7 @@ enum class WidgetSize(val layout: Int) {
     SMALL(R.layout.widget_small),
     SQUARE(R.layout.widget_square),
     WIDE(R.layout.widget_wide),
+    STRIP(R.layout.widget_strip),
 }
 
 abstract class WaterWidget(private val size: WidgetSize) : AppWidgetProvider() {
@@ -48,6 +49,7 @@ abstract class WaterWidget(private val size: WidgetSize) : AppWidgetProvider() {
 class SmallWaterWidget : WaterWidget(WidgetSize.SMALL)
 class SquareWaterWidget : WaterWidget(WidgetSize.SQUARE)
 class WideWaterWidget : WaterWidget(WidgetSize.WIDE)
+class StripWaterWidget : WaterWidget(WidgetSize.STRIP)
 
 /** Tapping the reading on a widget refreshes now. */
 class WidgetRefreshReceiver : BroadcastReceiver() {
@@ -61,6 +63,7 @@ object Widgets {
         SmallWaterWidget::class.java to WidgetSize.SMALL,
         SquareWaterWidget::class.java to WidgetSize.SQUARE,
         WideWaterWidget::class.java to WidgetSize.WIDE,
+        StripWaterWidget::class.java to WidgetSize.STRIP,
     )
 
     fun updateAll(context: Context) {
@@ -96,6 +99,14 @@ object Widgets {
 
         val label = when {
             state.address == null -> "Open app to pair"
+            size == WidgetSize.STRIP -> when {
+                state.busy == Busy.RESETTING -> "Resetting…"
+                state.busy == Busy.REFRESHING -> "Updating…"
+                state.stale && state.readAt > 0 -> "No signal · last $time"
+                state.stale -> "No signal"
+                state.readAt > 0 -> "Updated $time"
+                else -> "Not read yet"
+            }
             state.busy == Busy.RESETTING -> "Resetting…"
             state.busy == Busy.REFRESHING -> "Updating…"
             state.stale -> "Last known"
@@ -105,6 +116,8 @@ object Widgets {
         }
         val subtitle = when {
             r == null -> "Tap to read"
+            size == WidgetSize.STRIP && r.consumptionOnly -> "used so far"
+            size == WidgetSize.STRIP -> "of ${r.capacity} ${r.unit} · $pct%"
             state.stale -> "$time · no signal"
             r.consumptionOnly -> "used · $time"
             size == WidgetSize.WIDE -> "of ${r.capacity} ${r.unit} · ${r.used} ${r.unit} used · $time"

@@ -10,6 +10,7 @@ import android.companion.BluetoothLeDeviceFilter
 import android.companion.CompanionDeviceManager
 import android.content.Intent
 import android.content.IntentSender
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Parcelable
@@ -32,8 +33,12 @@ import caravan.water.widget.Widgets
 class MainActivity : ComponentActivity() {
     private var setupMessage by mutableStateOf<String?>(null)
 
-    private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) refreshIfPaired() else setupMessage = "Bluetooth permission is needed to read the meter."
+    private val permissions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
+        if (result[Manifest.permission.BLUETOOTH_CONNECT] == false) {
+            setupMessage = "Bluetooth permission is needed to read the meter."
+        } else {
+            refreshIfPaired()
+        }
     }
 
     private val pairResult = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
@@ -49,7 +54,13 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        if (!MeterRepository.hasPermission(this)) permission.launch(Manifest.permission.BLUETOOTH_CONNECT)
+        val missing = buildList {
+            if (!MeterRepository.hasPermission(this@MainActivity)) add(Manifest.permission.BLUETOOTH_CONNECT)
+            if (Build.VERSION.SDK_INT >= 33 &&
+                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+            ) add(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        if (missing.isNotEmpty()) permissions.launch(missing.toTypedArray())
         setContent {
             AppTheme {
                 val state by MeterStore.flow(this).collectAsStateWithLifecycle()
