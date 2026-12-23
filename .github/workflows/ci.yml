@@ -14,13 +14,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: headwater-ai/headwater/integrations/headwater-check@v0.9.0
-        with:
-          root: .
-          version: v0.9.0
-          strict: "true"
-          # Code scanning needs GitHub Advanced Security on a private repo.
-          upload-sarif: "false"
+      # The headwater-check action cannot be fetched by the Actions runner (its repository
+      # carries a fixture the runner fails to unpack), so install the release binary and
+      # run the same three checks the action runs.
+      - name: Install headwater v0.9.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.9.0 -R headwater-ai/headwater \
+            -p 'headwater-v0.9.0-x86_64-unknown-linux-gnu.tar.gz*' -D "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          sha256sum -c headwater-v0.9.0-x86_64-unknown-linux-gnu.tar.gz.sha256
+          tar xzf headwater-v0.9.0-x86_64-unknown-linux-gnu.tar.gz
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: headwater check --strict
+      - run: headwater generate --check
+      - run: headwater taxonomy resolve --check
 
   python:
     name: python client

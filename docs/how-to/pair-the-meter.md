@@ -18,8 +18,8 @@ last_verified: 2026-12-23
 ## Steps
 
 1. Open **Caravan Water** and allow Bluetooth and notifications when Android asks.
-2. Tap **Find my meter**. Android's dialog lists meters by name. Choose yours, for example **Road Owl**.
-3. If the dialog finds nothing, tap **Enter its address instead** and type the meter's address, for example `54:B7:E5:A4:82:DF`. `python3 eflow.py scan` on a computer near the meter prints it ([read the meter from a computer](read-the-meter-from-a-computer.md)).
+2. Tap **Find my meter**. Android's dialog lists meters by name. Choose yours, for example **My Caravan**.
+3. If the dialog finds nothing, tap **Enter its address instead** and type the meter's address, for example `AA:BB:CC:DD:EE:FF`. `python3 eflow.py scan` on a computer near the meter prints it ([read the meter from a computer](read-the-meter-from-a-computer.md)).
 4. Long-press the home screen, tap **Widgets**, find **Caravan Water**, and drag a widget onto the home screen. Four sizes are available: small (2×1), strip (4×1), square (2×2) and wide (4×2).
 
 ## How to know it worked

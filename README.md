@@ -3,16 +3,20 @@
 A replacement for the slow, crash-prone **eFlow** app that reads the Topargee H2F-BT
 Bluetooth water meter in a caravan's fresh-water line.
 
-- **An Android app** with a main screen, four home-screen widgets, hourly background
-  refresh, a refresh when you come back in range, a one-tap "tank refilled" reset and
-  a low-water notification at 25%.
+- **An Android app** with a main screen, a daily-usage history, four home-screen widgets,
+  hourly background refresh, a refresh when you come back in range, a one-tap
+  "tank refilled" reset and a low-water notification at 25%.
 - **A Python client**, `eflow.py`, to read or reset the meter from a computer.
 - **The meter's Bluetooth protocol**, reverse engineered from eFlow 2.3.36 and checked
   against a real meter.
 
+![Water left at 36% and at 19%, and the History tab](docs/images/screens.png)
+
+<img src="docs/images/widgets.png" alt="The four home-screen widgets" width="300">
+
 ```
 $ python3 eflow.py read
-meter:     54:B7:E5:A4:82:DF (model H22)
+meter:     AA:BB:CC:DD:EE:FF (model H22)
 remaining: 71 L of 200 (36%)
 used:      129 L
 battery:   good (raw 511)
@@ -35,9 +39,11 @@ battery:   good (raw 511)
 android/          Kotlin app (Compose UI, RemoteViews widgets, WorkManager, GATT client)
 eflow.py          Python client (bleak)
 test_eflow.py     Python tests, built from frames captured off a real meter
+scripts/          update-doc-images.sh: re-render docs/images from the app's code
 docs/             All documentation, checked by headwater
   specifications/   what the protocol and the app do
   decisions/        why: CW-DR-0001…
+  images/           screenshots, rendered from sample data by Paparazzi
   how-to/           step-by-step tasks
 .headwater/       headwater taxonomy, overlay, lock and identifier claims
 ```
@@ -59,6 +65,16 @@ headwater new how_to          # scaffold a new page of a kind
 The taxonomy is `headwater/standard` 5.10.1 (vendored in `.headwater/packages/`) plus
 this repository's overlay, `.headwater/overlay.yml`, which adds the `how_to` shelf and
 the `CW-` identifier prefix.
+
+## Images
+
+The screenshots are not taken from a phone. Paparazzi renders the app's own Compose
+screens and widget layouts on the JVM with sample data, so they hold no real meter,
+location or person, and they change only when the UI does:
+
+```sh
+scripts/update-doc-images.sh
+```
 
 ## Tests
 

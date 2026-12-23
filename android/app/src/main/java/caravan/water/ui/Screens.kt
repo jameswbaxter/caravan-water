@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -114,7 +116,7 @@ fun MainScreen(
         Modifier
             .fillMaxSize()
             .background(Palette.Ground)
-            .windowInsetsPadding(WindowInsets.safeDrawing),
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
     ) {
         Row(
             Modifier.fillMaxWidth().padding(start = 24.dp, end = 8.dp, top = 20.dp, bottom = 12.dp),
@@ -342,7 +344,7 @@ fun SetupScreen(
         if (manual) {
             OutlinedTextField(
                 value = address, onValueChange = { address = it },
-                label = { Text("Meter address") }, placeholder = { Text("54:B7:E5:A4:82:DF") },
+                label = { Text("Meter address") }, placeholder = { Text("AA:BB:CC:DD:EE:FF") },
                 singleLine = true, modifier = Modifier.fillMaxWidth(),
             )
             Text(

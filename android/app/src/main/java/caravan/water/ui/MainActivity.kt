@@ -20,6 +20,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -28,7 +29,11 @@ import caravan.water.meter.MeterPresence
 import caravan.water.meter.MeterRepository
 import caravan.water.meter.MeterStore
 import caravan.water.meter.MeterWork
+import caravan.water.meter.UsageHistory
+import caravan.water.meter.UsageLog
 import caravan.water.widget.Widgets
+import java.time.LocalDate
+import java.time.ZoneId
 
 class MainActivity : ComponentActivity() {
     private var setupMessage by mutableStateOf<String?>(null)
@@ -65,8 +70,12 @@ class MainActivity : ComponentActivity() {
             AppTheme {
                 val state by MeterStore.flow(this).collectAsStateWithLifecycle()
                 if (state.hasMeter) {
-                    MainScreen(
+                    val history = remember(state.readAt) {
+                        UsageHistory.daily(UsageLog.read(this), LocalDate.now(), 14, ZoneId.systemDefault())
+                    }
+                    AppShell(
                         state = state,
+                        history = history,
                         onRefresh = { MeterWork.refreshNow(this) },
                         onReset = { MeterWork.resetNow(this) },
                         onChangeMeter = ::forgetMeter,

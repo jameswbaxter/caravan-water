@@ -19,7 +19,8 @@ The Kotlin source of the app. The documentation lives in [`../docs`](../docs):
 | `meter/Companion.kt` | presence service: refresh when the meter comes in range |
 | `meter/LowWaterAlert.kt` | the once-per-drop 25% notification |
 | `widget/Widgets.kt` | the four widgets (RemoteViews) |
-| `ui/` | Compose screens, and the reset dialog the widgets open |
+| `meter/Usage.kt` | the reading log and the daily-usage maths (unit tested) |
+| `ui/` | Compose screens (Water, History), and the reset dialog the widgets open |
 
 ```sh
 echo "sdk.dir=$HOME/Android/Sdk" > local.properties

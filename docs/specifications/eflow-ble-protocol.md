@@ -23,7 +23,7 @@ Both clients in this repository implement it: [`eflow.py`](../../eflow.py) and [
 
 - The meter advertises manufacturer-specific data with company ID **0xACBC** (44220) and an empty payload. eFlow accepts any device that carries it.
 - An advertised service UUID of **0xAAAA** marks a configured meter. Any other UUID marks a new one.
-- The device name is user-settable (command `C0`). The meter used here is named "Road Owl".
+- The device name is user-settable (command `C0`). A meter can be given any name, for example "My Caravan".
 - The meter accepts one connection at a time and advertises only while nothing is connected to it. A phone that runs eFlow in the background holds the connection, so another client sees nothing until eFlow is force-stopped.
 
 ### GATT layout

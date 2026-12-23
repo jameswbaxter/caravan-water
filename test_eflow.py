@@ -1,7 +1,7 @@
 """Tests built from the eFlow app's own command strings and frames captured from a real H22 meter."""
 import eflow as e
 
-# Replies captured from 54:B7:E5:A4:82:DF ("Road Owl") on 2026-12-22.
+# Replies captured from AA:BB:CC:DD:EE:FF ("My Caravan") on 2026-12-22.
 CAPACITY = bytes.fromhex("5ac30104000000c8ffffffffffffffffffffffab")
 USED = bytes.fromhex("5ac7010400000081ffffffffffffffffffffffe6")
 PULSE = bytes.fromhex("5ac20104000000faffffffffffffffffffffff98")

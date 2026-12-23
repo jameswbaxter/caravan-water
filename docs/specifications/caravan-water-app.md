@@ -11,6 +11,7 @@ relations:
     - CW-DR-0001
     - CW-DR-0002
     - CW-DR-0003
+    - CW-DR-0004
 ---
 
 # Caravan Water Android app
@@ -19,7 +20,7 @@ relations:
 
 Caravan Water (`caravan.water`) replaces the eFlow app for one caravan with one fresh-water tank and one eFlow meter. It runs on Android 12 (API 31) and later. It speaks the protocol in [CW-SPEC-eflow-ble-protocol](eflow-ble-protocol.md). The source is under [`android/`](../../android/).
 
-It reads water left, tank capacity, volume used and meter battery, and it resets the used counter after a refill. It does not change the tank capacity or the unit, keep a history, or talk to more than one meter.
+It reads water left, tank capacity, volume used and meter battery, resets the used counter after a refill, and shows the water used each day. It does not change the tank capacity or the unit, or talk to more than one meter.
 
 ## Behavior
 
@@ -38,6 +39,16 @@ It reads water left, tank capacity, volume used and meter battery, and it resets
 - At 25% or less the number and tank turn orange and a banner says "25% or less left. Time to find water."
 - **Tank refilled** opens a confirmation sheet. **Reset** starts the reset ([CW-DR-0002](../decisions/0002-reset-writes-only-the-used-counter.md)).
 
+![The Water tab at 36% and at 19%, and the History tab](../images/screens.png)
+
+### History tab
+
+- A bottom bar switches between **Water** and **History**.
+- The headline is the average water used per day over the last 7 days, and how many days the water left lasts at that rate.
+- A bar chart shows the last 14 days, one bar per day. Tapping a bar names its day and its litres. The highest day and today carry their value.
+- A list below gives the same 14 days as numbers, newest first. A day with no reading says "no reading"; the average leaves it out.
+- Daily usage comes from the used counter, not from water left ([CW-DR-0004](../decisions/0004-daily-usage-from-the-used-counter.md)).
+
 ### Widgets
 
 | Widget | Default size | Shows | Reset control |
@@ -51,6 +62,8 @@ It reads water left, tank capacity, volume used and meter battery, and it resets
 - Each reset control opens the reset confirmation as a dialog over the home screen.
 - At 25% or less a widget turns orange. After a failed read it turns grey and shows the time of the last good reading with "no signal".
 - With no meter paired, a widget says "Open app to pair" and opens the app when tapped.
+![All four widgets, one of them below 25%](../images/widgets.png)
+
 - Widgets are RemoteViews layouts, which allow only some view classes. `Space` is not one of them, so the layouts use empty `FrameLayout`s as spacers.
 
 ### When the app reads the meter
@@ -70,4 +83,5 @@ One notification, "Low water: 50 L left", fires when a read finds 25% or less, a
 
 - `shared_prefs/meter.xml`: meter address, capacity, used, battery raw value, unit, time of the last reading, and the last error with its time.
 - `shared_prefs/alerts.xml`: whether the low-water alert has fired for the current drop.
+- `files/readings.csv`: one line per successful read, `epoch-ms,used`, kept for 120 days. The History tab is computed from it.
 - Nothing leaves the phone. The app has no internet permission.

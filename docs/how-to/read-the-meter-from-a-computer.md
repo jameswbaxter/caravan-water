@@ -34,25 +34,25 @@ last_verified: 2026-12-23
 3. Read it:
 
    ```sh
-   .venv/bin/python eflow.py read 54:B7:E5:A4:82:DF
+   .venv/bin/python eflow.py read AA:BB:CC:DD:EE:FF
    ```
 
 4. Optional commands, each of which changes the meter:
 
    ```sh
-   .venv/bin/python eflow.py refill 54:B7:E5:A4:82:DF          # used counter to 0
-   .venv/bin/python eflow.py set-capacity 200 54:B7:E5:A4:82:DF
+   .venv/bin/python eflow.py refill AA:BB:CC:DD:EE:FF          # used counter to 0
+   .venv/bin/python eflow.py set-capacity 200 AA:BB:CC:DD:EE:FF
    ```
 
 5. To see the frames, add `-v`. To send any read command, use `raw` with its command byte:
 
    ```sh
-   .venv/bin/python eflow.py -v raw c8 54:B7:E5:A4:82:DF
+   .venv/bin/python eflow.py -v raw c8 AA:BB:CC:DD:EE:FF
    ```
 
 ## How to know it worked
 
-- `scan` prints a line with the address, signal strength and name, for example `54:B7:E5:A4:82:DF  rssi= -74  name='Road Owl'  configured`.
+- `scan` prints a line with the address, signal strength and name, for example `AA:BB:CC:DD:EE:FF  rssi= -74  name='My Caravan'  configured`.
 - `read` prints the meter's model, water remaining with capacity and percentage, volume used, and battery.
 - If `scan` finds nothing, a phone holds the meter. Force-stop eFlow and close Caravan Water, then scan again.
 - If `read` times out at the edge of range, it retries the connection up to 3 times. Moving closer to the meter fixes repeated timeouts.

@@ -34,13 +34,13 @@ last_verified: 2026-12-23
 3. Pair this computer with the phone once. On the phone, open **Wireless debugging → Pair device with pairing code**, then run the command with the IP address, port and code it shows:
 
    ```sh
-   adb pair 192.168.1.132:36065 499509
+   adb pair 192.168.1.50:37001 123456
    ```
 
 4. Connect, using the IP address and port at the top of the **Wireless debugging** screen. That port differs from the pairing port, and it changes each time wireless debugging restarts:
 
    ```sh
-   adb connect 192.168.1.132:46427
+   adb connect 192.168.1.50:41234
    ```
 
 5. Install, and force-stop eFlow so it releases the meter:
