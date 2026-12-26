@@ -50,7 +50,7 @@ docs/             All documentation, checked by headwater
 
 ## Web page
 
-`site/` is the page at <https://jameswbaxter.github.io/caravan-water/>, plain HTML and CSS. A push to
+`site/` is the page at <https://caravan-water.jamesbaxter.com/>, plain HTML and CSS. A push to
 `main` publishes it (`.github/workflows/pages.yml`). `site.css` is shared with the
 [Caravan Heat](https://github.com/jameswbaxter/caravan-heat) page, so change both copies together.
 
