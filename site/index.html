@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caravan Water: your tank level on your home screen</title>
+<meta name="description" content="An Android app and widgets for the Topargee H2F-BT Bluetooth water meter. It replaces the eFlow app.">
+<meta name="theme-color" content="#DDEDF2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Caravan Water: your tank level on your home screen">
+<meta property="og:description" content="An Android app and widgets for the Topargee H2F-BT Bluetooth water meter. It replaces the eFlow app.">
+<meta property="og:image" content="https://jameswbaxter.github.io/caravan-water/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<!-- Google Analytics. No cookies for visitors in Europe, where they need consent first. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B9D8HLNQV1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'});
+  gtag('consent', 'default', {analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+  gtag('js', new Date());
+  gtag('config', 'G-B9D8HLNQV1');
+</script>
+</head>
+<body class="water">
+<header class="wrap top">
+  <strong>Caravan Water</strong>
+  <nav><a href="https://jameswbaxter.github.io/caravan-heat/">Caravan Heat</a><a href="https://github.com/jameswbaxter/caravan-water">Source code</a></nav>
+</header>
+<main>
+  <section class="wrap hero">
+    <h1>Know what’s in the tank without getting up</h1>
+    <div>
+      <p>Caravan Water reads the Topargee Bluetooth meter in your fresh-water line and puts the litres left on your home screen. It replaces the slow eFlow app.</p>
+      <div class="buttons"><a class="button main" href="https://github.com/jameswbaxter/caravan-water/blob/main/docs/how-to/build-and-install-the-app.md">Build and install it</a><a class="button" href="https://github.com/jameswbaxter/caravan-water">See it on GitHub</a></div>
+    </div>
+  </section>
+  <div class="scene">
+    <div class="van">
+<svg viewBox="0 0 1200 460" aria-hidden="true">
+<circle cx="1065" cy="78" r="34" fill="#F2B544"></circle>
+<rect x="0" y="418" width="1200" height="42" fill="#7FA08A"></rect>
+<path d="M960 352L1118 372" stroke="#0E2A33" stroke-width="10" stroke-linecap="round"></path>
+<path d="M1088 370V404" stroke="#0E2A33" stroke-width="8"></path><circle cx="1088" cy="406" r="12" fill="#0E2A33"></circle>
+<path d="M232 356V152Q232 84 300 80L872 66Q936 64 954 118L990 262Q1000 312 974 356Z" fill="#FFFFFF"></path>
+<path d="M232 300V268L991 268Q996 286 993 300Z" fill="#155E7E"></path>
+<rect x="276" y="112" width="640" height="232" rx="22" fill="#DCE9EC"></rect>
+<path d="M276 322H916a22 22 0 0 1-22 22H298a22 22 0 0 1-22-22z" fill="#8FA9B0"></path>
+<rect x="330" y="140" width="150" height="70" rx="12" fill="#A9D3E4"></rect>
+<rect x="296" y="262" width="226" height="60" fill="#C9DCE1"></rect>
+<rect x="290" y="240" width="238" height="26" rx="10" fill="#F7FBFC"></rect>
+<rect x="296" y="222" width="52" height="24" rx="12" fill="#F7FBFC"></rect>
+<path d="M352 252C372 214 404 222 424 226S492 226 524 252V262H352Z" fill="#9DB9C1"></path>
+<rect x="318" y="278" width="96" height="40" rx="8" fill="#8FA9B0"></rect><circle cx="394" cy="298" r="11" fill="#0E2A33"></circle>
+<path d="M414 298H540" stroke="#8FA9B0" stroke-width="10" stroke-linecap="round"></path>
+<path d="M340 318V366H300" stroke="#0E2A33" stroke-width="6" fill="none"></path>
+
+<rect x="566" y="130" width="54" height="40" rx="8" fill="#FFFFFF" stroke="#0E2A33" stroke-width="3"></rect>
+<path d="M576 150h10M592 150h18" stroke="#0E2A33" stroke-width="5"></path>
+<rect x="700" y="242" width="194" height="80" fill="#C9DCE1"></rect><rect x="690" y="232" width="214" height="12" rx="4" fill="#8FA9B0"></rect>
+<path d="M800 356V246" stroke="#2B8FBF" stroke-width="5" fill="none"></path><path d="M800 234V204Q800 192 812 192H826V206" stroke="#0E2A33" stroke-width="6" fill="none" stroke-linecap="round"></path>
+<rect x="716" y="130" width="150" height="46" rx="10" fill="#A9D3E4"></rect>
+<rect x="700" y="352" width="200" height="40" rx="7" fill="#FFFFFF"></rect>
+<path d="M700 373h200v12a7 7 0 0 1-7 7H707a7 7 0 0 1-7-7z" fill="#2B8FBF"></path>
+<rect x="700" y="352" width="200" height="40" rx="7" fill="none" stroke="#0E2A33" stroke-width="4"></rect>
+<path d="M548 356a62 62 0 0 1 124 0z" fill="#0E2A33"></path>
+<circle cx="610" cy="376" r="43" fill="#0E2A33"></circle><circle cx="610" cy="376" r="19" fill="#FFFFFF"></circle>
+</svg>
+      <a class="tag there" href="https://jameswbaxter.github.io/caravan-heat/">Heater <span aria-hidden="true">→</span></a>
+      <span class="tag here">71 L left</span>
+    </div>
+  </div>
+  <section class="wrap features">
+      <div><h2>Four widgets</h2><p>From a small number to a full tank drawing. All of them can reset the meter after a refill.</p></div>
+      <div><h2>Up to date by itself</h2><p>It reads the meter every hour, and again when you come back in range.</p></div>
+      <div><h2>How long it will last</h2><p>A daily history, your average use, and the days left at that rate.</p></div>
+      <div><h2>A nudge at 25%</h2><p>One notification when it’s time to find water.</p></div>
+  </section>
+  <section class="wrap shots">
+      <img src="img/water.png" alt="The Water tab: 71 litres left of 200" width="450" height="1000" loading="lazy">
+      <img src="img/history.png" alt="The History tab: 18 litres a day on average" width="450" height="1000" loading="lazy">
+      <img src="img/water-low.png" alt="The Water tab at 19 percent, with a warning to find water" width="450" height="1000" loading="lazy">
+  </section>
+  <section class="about">
+    <div class="wrap">
+      <div><h2>Why replace eFlow?</h2><p>It was slow and it kept crashing. The meter itself is good, so we worked out how it talks and wrote a small app that does one job.</p></div>
+      <div>
+        <h2>What you need</h2>
+        <ul>
+          <li>A Topargee H2F-BT water meter, the one that uses the eFlow app</li>
+          <li>An Android 12 or later phone</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="other">
+    <div class="wrap">
+      <div><h2>The same van, at night</h2><p>Caravan Heat runs a diesel heater on a schedule, between two temperatures.</p><a class="button" href="https://jameswbaxter.github.io/caravan-heat/">See Caravan Heat</a></div>
+      <div class="widget"><img src="img/heat-widget.png" alt="Caravan Heat’s home-screen widget at 25.3 degrees with a Turn off button" width="444" height="124" loading="lazy"></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">A personal project, free on GitHub. Not made by or affiliated with Topargee or Savant Electronics. This page counts visits with Google Analytics.</footer>
+</body>
+</html>

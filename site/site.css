@@ -1,0 +1,89 @@
+/* Shared by the Caravan Heat and Caravan Water pages. Keep the two copies the same. */
+@font-face { font-family: "Bricolage Grotesque"; src: url(fonts/bricolage-grotesque.woff2) format("woff2"); font-weight: 700 800; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
+
+.heat {
+  --bg: #1b1d2a; --ink: #f6f1e7; --dim: #b9bccd; --panel: #262938; --line: #3b3f54; --ground: #10121c;
+  --accent: #ff8a5c; --on-accent: #2a0f05; --other: #ddedf2; --on-other: #0e2a33;
+  --shift: 0.3; color-scheme: dark;
+}
+.water {
+  --bg: #ddedf2; --ink: #0e2a33; --dim: #38535d; --panel: #fff; --line: #b4cdd6; --ground: #7fa08a;
+  --accent: #155e7e; --on-accent: #fff; --other: #1b1d2a; --on-other: #f6f1e7;
+  --shift: 0.51;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.55 "Instrument Sans", system-ui, sans-serif; }
+h1, h2, .top strong { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; text-wrap: balance; margin: 0; }
+p { margin: 0; text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1160px; margin-inline: auto; padding-inline: 24px; }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 28px; padding-block: 16px; font-size: 17px; }
+.top strong { font-size: 21px; font-weight: 700; }
+.top nav { display: flex; gap: 24px; }
+.top nav a { padding: 11px 0; }
+
+.hero { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 56px; padding-block: 44px 12px; }
+.hero h1 { flex: 1 1 min(520px, 100%); font-size: clamp(42px, 5.6vw, 76px); line-height: 1.02; letter-spacing: -0.025em; }
+.hero > div { flex: 1 1 340px; }
+.hero p { color: var(--dim); font-size: 19px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.button { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 1.5px solid var(--dim); border-radius: 14px; font-size: 17px; font-weight: 600; text-decoration: none; }
+.button.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.button:hover { text-decoration: underline; }
+.button.main:hover { color: var(--on-accent); }
+
+/* The van keeps a readable size on a phone and slides sideways to its own part of the drawing. */
+.scene { overflow: hidden; padding-bottom: 36px; background: linear-gradient(var(--bg) 0 82%, var(--ground) 82%); }
+.van { position: relative; width: max(100%, 760px); max-width: 1500px; margin-inline: auto; left: min(0px, calc((100vw - 760px) * var(--shift))); }
+.van svg { width: 100%; }
+.tag { position: absolute; white-space: nowrap; border-radius: 12px; padding: 11px 14px; font-size: 16px; font-weight: 600; line-height: 1.2; text-decoration: none; }
+.tag.here { background: var(--accent); color: var(--on-accent); }
+.tag.there { background: var(--other); color: var(--on-other); padding-block: 13px; }
+.tag.there:hover { color: var(--on-other); text-decoration: underline; }
+.tag.temp { left: 49.4%; top: 32.6%; transform: translate(-50%, -50%); padding: 9px 13px; background: #fff; color: #1b1d2a; font-size: 23px; }
+.heat .here { left: 30.5%; top: 80%; }
+.heat .there { left: 60.5%; top: 88%; }
+.water .here { left: 62%; top: 90.5%; }
+.water .there { left: 27%; top: 80%; }
+
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 44px 72px; padding-block: 88px 72px; }
+.features h2 { margin-bottom: 8px; font-size: 25px; font-weight: 700; line-height: 1.2; }
+.features p { max-width: 46ch; color: var(--dim); }
+
+.shots { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 28px 48px; padding-block: 16px 88px; }
+.shots img { width: 290px; border: 1px solid var(--line); border-radius: 28px; }
+@media (min-width: 1040px) { .shots img:nth-child(2) { margin-top: 56px; } .shots img:nth-child(3) { margin-top: 112px; } }
+
+.about { background: var(--panel); }
+.about .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 48px 72px; padding-block: 80px; }
+.about h2 { margin-bottom: 16px; font-size: 36px; line-height: 1.1; }
+.about p { max-width: 50ch; color: var(--dim); font-size: 19px; line-height: 1.6; }
+.about ul { margin: 0; padding: 0; list-style: none; line-height: 1.45; }
+.about li { padding: 14px 0; border-top: 1px solid var(--line); }
+.about .warn { max-width: none; margin-top: 20px; padding: 18px 20px; border-radius: 14px; background: #ff8a5c; color: #2a0f05; font-size: 18px; font-weight: 600; line-height: 1.5; }
+.about .note { margin-top: 18px; font-size: 17px; }
+
+.other { background: var(--other); color: var(--on-other); }
+.other .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 36px 72px; padding-block: 72px; }
+.other .wrap > div:first-child { flex: 1 1 min(420px, 100%); }
+.other h2 { font-size: 44px; line-height: 1.05; }
+.other p { max-width: 42ch; margin: 12px 0 24px; font-size: 19px; }
+.other .button, .other .button:hover { background: var(--on-other); border-color: var(--on-other); color: var(--other); }
+.other :focus-visible { outline-color: var(--on-other); }
+.widget { flex: 0 1 380px; max-height: 330px; overflow: hidden; border-radius: 24px; }
+
+footer { padding-block: 32px 44px; color: var(--dim); font-size: 16px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .waves path { animation: rise 3.2s ease-in-out infinite alternate; }
+  .waves path:nth-child(2) { animation-delay: -1.1s; }
+  .waves path:nth-child(3) { animation-delay: -2.2s; }
+  @keyframes rise { from { transform: translateY(5px); opacity: 0.65; } to { transform: translateY(-5px); opacity: 1; } }
+}

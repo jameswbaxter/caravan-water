@@ -12,4 +12,6 @@ done
 # The three app screens side by side, for the README and the app specification.
 cd ../docs/images
 magick water.png water-low.png history.png -bordercolor '#F2F6F7' -border 12 +append screens.png
+# The web page in site/ shows the same screens.
+for name in water water-low history; do cp "$name.png" ../../site/img/; done
 ls -1
