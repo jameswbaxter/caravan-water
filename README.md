@@ -48,6 +48,12 @@ docs/             All documentation, checked by headwater
 .headwater/       headwater taxonomy, overlay, lock and identifier claims
 ```
 
+## Web page
+
+`site/` is the page at <https://jameswbaxter.github.io/caravan-water/>, plain HTML and CSS. A push to
+`main` publishes it (`.github/workflows/pages.yml`). `site.css` is shared with the
+[Caravan Heat](https://github.com/jameswbaxter/caravan-heat) page, so change both copies together.
+
 ## Documentation is checked
 
 The pages under `docs/` follow a taxonomy that [headwater](https://headwater.tools/)
